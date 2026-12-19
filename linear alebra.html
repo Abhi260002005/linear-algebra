@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive, foundations-first Linear Algebra course shell with mathematical notes, practice planning and interactive demonstrations.">
+<title>Linear Algebra | Interactive Course Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121b30;--panel2:#192640;--ink:#edf2ff;--muted:#a8b6d1;--line:#2a3a59;--blue:#9bb2ff;--mint:#68e3c1;--gold:#f4ce82;--red:#ff929e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#30436d 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100vh}
+aside{height:100vh;position:sticky;top:0;overflow:auto;background:#0c1427ed;border-right:1px solid var(--line);padding:23px 16px}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.7px;margin:0 8px}.logo i{font-style:normal;color:var(--mint)}.sublogo{font-size:11px;color:var(--muted);margin:2px 8px 24px}
+.label{font-size:10px;letter-spacing:1.6px;color:#7e8eae;font-weight:800;margin:22px 9px 8px}
+nav a{display:block;padding:8px 10px;margin:2px 0;border-radius:8px;color:#b9c6df;font-size:13px}nav a:hover,nav a.active{background:#202e4c;color:#fff}
+.progress{margin:20px 5px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted)}
+.track{height:7px;background:#293653;border-radius:9px;margin:8px 0;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width .2s}
+main{width:min(1150px,100%);padding:38px clamp(18px,5vw,68px) 85px;margin:auto}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1px}
+.pill{border:1px solid #405477;border-radius:30px;padding:4px 9px;color:#cbd7f1;letter-spacing:0}
+.hero{margin-top:26px;padding:34px;border:1px solid #35496e;border-radius:22px;background:linear-gradient(135deg,#1b2b4bdd,#111b31ee);box-shadow:0 20px 55px #0004;overflow:hidden;position:relative}
+.kicker{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--mint);font-weight:800}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.06;letter-spacing:-2.5px;margin:15px 0}h1 span{color:var(--mint)}
+h2{font-size:27px;letter-spacing:-.7px;margin:0 0 10px}h3{font-size:18px;margin:0 0 7px}
+p{color:#c2cde2}.lead{max-width:770px;font-size:17px;color:#c4d0e7}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.btn{border:1px solid #4a5f87;background:#263958;color:white;border-radius:9px;padding:9px 14px;font-weight:650}.btn.primary{background:var(--blue);color:#111a30;border-color:var(--blue)}.btn:hover{filter:brightness(1.1)}
+.section{margin-top:55px;scroll-margin-top:20px}.muted{color:var(--muted)}.notice{margin:20px 0;padding:15px 17px;border:1px solid #80663b;background:#3b301d66;border-radius:12px;color:#f2dca9}.notice strong{color:#ffe5ad}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.card p{font-size:13px;margin:6px 0 0}
+.chapter{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:start}
+.n{height:32px;width:32px;display:grid;place-items:center;background:#243655;border-radius:9px;color:var(--mint);font-weight:800}
+.chapter p{font-size:13px;margin:3px 0}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:11px;color:#cbd8f0;background:#202d48;padding:3px 8px;border-radius:6px}.status{font-size:10px;color:var(--gold);border:1px solid #705b36;border-radius:20px;padding:3px 8px;white-space:nowrap}
+.demo{margin:15px 0;padding:19px;background:linear-gradient(145deg,#16223b,#10182a);border:1px solid #35496b;border-radius:16px}
+.demohead{display:flex;justify-content:space-between;gap:10px;align-items:start}.demo small{color:var(--muted)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.controls label{display:grid;gap:3px;color:var(--muted);font-size:11px}.controls input{width:72px;background:#0a1325;color:white;border:1px solid #415477;border-radius:7px;padding:7px}
+.output{white-space:pre-wrap;overflow:auto;background:#091120;border:1px solid #2b3c5d;border-radius:9px;padding:13px;color:#e1eaff;font:13px/1.6 ui-monospace,Consolas,monospace;min-height:44px}
+.math{font:20px Georgia,serif;text-align:center;background:#0a1427;border:1px solid #2a3c5e;border-radius:9px;padding:13px;overflow:auto;color:#f1f4ff}
+canvas{width:100%;max-width:620px;height:300px;display:block;background:#0a1324;border:1px solid #2b3c5d;border-radius:10px;margin:12px auto}
+details{background:#111a2d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:9px 0}summary{cursor:pointer;font-weight:650;color:#e1eaff}.solution{font-size:13px;color:#b9c9e4;padding:8px 2px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}td,th{border:1px solid var(--line);padding:8px;text-align:center}th{background:#202e4a}
+.check{accent-color:var(--mint);width:16px;height:16px;vertical-align:middle}
+footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#8492ad;font-size:12px}
+@media(max-width:820px){.layout{display:block}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;overflow:auto;gap:4px}aside nav a{white-space:nowrap}.label,.progress,.sublogo{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.hero{padding:24px}.chapter{grid-template-columns:34px 1fr}.status{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">LINEAR<i>/</i>LAB</div><div class="sublogo">Interactive course studio</div>
+  <div class="label">Navigate</div>
+  <nav><a href="#home">Overview</a><a href="#outline">Course outline</a><a href="#lab">Interactive lab</a><a href="#method">Learning method</a><a href="#reference">Reference desk</a></nav>
+  <div class="label">Your progress</div>
+  <div class="progress"><div style="display:flex;justify-content:space-between"><span>Chapters completed</span><b id="pct">0%</b></div><div class="track"><div class="bar" id="bar"></div></div><span id="count">0 / 0 completed</span></div>
+  <div class="label">Jump to demos</div>
+  <nav><a href="#gauss">Gaussian elimination</a><a href="#transform">Matrix transformations</a><a href="#eigen">Eigenvalues</a><a href="#independence">Independence</a></nav>
+</aside>
+<main>
+<div class="top"><span>FIRST-YEAR ENGINEERING MATHEMATICS · COURSE DESIGN</span><span class="pill">Provisional structure · 0.1</span></div>
+<section class="hero" id="home">
+ <div class="kicker">Reason from definitions. Compute with confidence.</div>
+ <h1>Linear Algebra,<br><span>from first principles.</span></h1>
+ <p class="lead">A foundations-first course space designed to connect algebraic procedures, geometric intuition and rigorous mathematical reasoning. The outline is deliberately provisional until your actual course syllabus is checked.</p>
+ <div class="actions"><a class="btn primary" href="#outline">Explore course map ↓</a><a class="btn" href="#lab">Try the interactive lab</a></div>
+</section>
+<div class="notice"><strong>Before finalising the course:</strong> please provide your actual IIT Indore Linear Algebra syllabus (PDF, photo, screenshot or copied text). This outline is a broad mathematical framework, not an assertion about official course requirements. After seeing your syllabus, the chapter sequence, depth and emphasis can be aligned without inventing examinable topics.</div>
+
+<section class="section" id="outline">
+<div class="kicker">01 / Course architecture</div><h2>Complete provisional course outline</h2>
+<p class="muted">Every chapter is planned to include a concept ladder, definitions, derivations, proofs, worked examples, visual intuition, topic-wise exercises and a separate end-of-chapter set of 10 challenging subjective questions with full solutions. Check a chapter when you have completed and reviewed it; progress is saved in this browser.</p>
+<div id="chapters"></div>
+</section>
+
+<section class="section" id="lab">
+<div class="kicker">02 / Interactive demonstrations</div><h2>Mathematical laboratory</h2>
+<p class="muted">Use the controls to change the mathematical objects. These compact demos illustrate central ideas; the course lessons will supply the full proofs, edge cases and general theory.</p>
+
+<div class="demo" id="gauss">
+ <div class="demohead"><div><h3>1. Gaussian elimination</h3><small>Row-reduce a 2 × 2 augmented system and inspect the operations.</small></div><span class="pill">Systems</span></div>
+ <div class="controls">
+  <label>a₁₁<input id="g11" type="number" value="2" step="any"></label><label>a₁₂<input id="g12" type="number" value="1" step="any"></label><label>b₁<input id="gb1" type="number" value="5" step="any"></label>
+  <label>a₂₁<input id="g21" type="number" value="1" step="any"></label><label>a₂₂<input id="g22" type="number" value="-1" step="any"></label><label>b₂<input id="gb2" type="number" value="1" step="any"></label>
+ </div>
+ <button class="btn primary" onclick="gauss()">Perform elimination</button><div class="output" id="gout" aria-live="polite">Choose coefficients and press Perform elimination.</div>
+ <p class="muted">The demo uses row swaps when needed and detects a zero pivot. For a 2 × 2 system, a unique solution exists exactly when the coefficient matrix has nonzero determinant.</p>
+</div>
+
+<div class="demo" id="transform">
+ <div class="demohead"><div><h3>2. Matrix transformations</h3><small>See how a 2 × 2 matrix maps a vector and the standard basis.</small></div><span class="pill">Geometry</span></div>
+ <div class="controls">
+  <label>a<input id="ta" type="number" value="1" step=".1"></label><label>b<input id="tb" type="number" value="1" step=".1"></label><label>c<input id="tc" type="number" value="0" step=".1"></label><label>d<input id="td" type="number" value="1" step=".1"></label>
+  <label>x<input id="tx" type="number" value="1" step=".1"></label><label>y<input id="ty" type="number" value="1" step=".1"></label>
+ </div>
+ <button class="btn primary" onclick="transform()">Apply transformation</button><div class="output" id="tout">T(x,y) = (2, 1). Determinant = 1.</div>
+ <canvas id="plane" width="620" height="300" aria-label="Coordinate plane showing original and transformed basis vectors"></canvas>
+ <small class="muted">Blue: standard basis vectors e₁ and e₂. Mint: their images under A. Gold: chosen vector and its image. A negative determinant reverses orientation; determinant zero collapses the plane to a line or point.</small>
+</div>
+
+<div class="demo" id="eigen">
+ <div class="demohead"><div><h3>3. Eigenvalues and eigenvectors</h3><small>For a real symmetric 2 × 2 matrix, calculate eigenvalues and display eigen-directions.</small></div><span class="pill">Spectral ideas</span></div>
+ <div class="controls">
+  <label>a<input id="ea" type="number" value="2" step=".1"></label><label>b<input id="eb" type="number" value="1" step=".1"></label><label>c<input id="ec" type="number" value="1" step=".1"></label><label>d<input id="ed" type="number" value="2" step=".1"></label>
+ </div>
+ <button class="btn primary" onclick="eigen()">Calculate eigendata</button><div class="output" id="eout">For A = [[2,1],[1,2]], eigenvalues are 3 and 1, with directions (1,1) and (1,-1).</div>
+ <canvas id="eplane" width="620" height="300" aria-label="Eigenvector directions on coordinate plane"></canvas>
+ <p class="muted">This demonstration is intentionally restricted to real symmetric 2 × 2 matrices, whose eigenvalues are real and whose eigenvectors can be chosen orthogonal. General matrices require more careful treatment, including possible complex eigenvalues and defective cases.</p>
+</div>
+
+<div class="demo" id="independence">
+ <div class="demohead"><div><h3>4. Linear independence</h3><small>Change two vectors and observe the determinant and parallelogram area.</small></div><span class="pill">Vector spaces</span></div>
+ <div class="controls">
+  <label>u₁<input id="ux" type="number" value="3" step=".1"></label><label>u₂<input id="uy" type="number" value="1" step=".1"></label>
+  <label>v₁<input id="vx" type="number" value="1" step=".1"></label><label>v₂<input id="vy" type="number" value="2" step=".1"></label>
+ </div>
+ <button class="btn primary" onclick="independence()">Check independence</button><div class="output" id="iout">det[u v] = 5. The vectors are linearly independent.</div>
+ <canvas id="iplane" width="620" height="300" aria-label="Two vectors and their parallelogram"></canvas>
+ <p class="muted">For two vectors in ℝ², a nonzero determinant means they are linearly independent and span the plane. A zero determinant means the parallelogram has zero area and the vectors are dependent. In higher dimensions, use rank or the definition rather than this 2D picture alone.</p>
+</div>
+</section>
+
+<section class="section" id="method">
+<div class="kicker">03 / Pedagogy</div><h2>How each topic will be taught</h2>
+<div class="grid">
+ <div class="card"><h3>01 · Intuition</h3><p>Start with a concrete question, geometric picture or engineering interpretation before introducing abstraction.</p></div>
+ <div class="card"><h3>02 · Definitions</h3><p>State every object and condition precisely. Explain notation and distinguish similar concepts.</p></div>
+ <div class="card"><h3>03 · Derivation & proof</h3><p>Show intermediate algebraic steps, justify implications and identify assumptions behind each theorem.</p></div>
+ <div class="card"><h3>04 · Worked examples</h3><p>Move from simple calculations to nontrivial cases, including counterexamples and common failure modes.</p></div>
+ <div class="card"><h3>05 · Practice ladder</h3><p>After each subtopic: foundational checks, standard applications, then challenging multi-step questions.</p></div>
+ <div class="card"><h3>06 · Chapter synthesis</h3><p>Ten challenging subjective questions with complete solutions in a separate section, plus theorem and mistake review.</p></div>
+</div>
+</section>
+
+<section class="section" id="reference">
+<div class="kicker">04 / Reference desk</div><h2>Formula sheet · starter edition</h2>
+<p class="muted">This is a compact navigation aid, not a replacement for derivations. The final sheet will be expanded and aligned to the syllabus.</p>
+<div class="grid">
+ <div class="card"><h3>Matrix multiplication</h3><div class="math">(AB)ᵢⱼ = ∑ₖ aᵢₖbₖⱼ</div><p>Defined when the number of columns of A equals the number of rows of B.</p></div>
+ <div class="card"><h3>Determinant (2 × 2)</h3><div class="math">det A = ad − bc</div><p>For A = [[a,b],[c,d]]. Invertible exactly when ad − bc ≠ 0.</p></div>
+ <div class="card"><h3>Inverse</h3><div class="math">A⁻¹ = (1/det A) [[d,−b],[−c,a]]</div><p>Valid for a 2 × 2 matrix with nonzero determinant.</p></div>
+ <div class="card"><h3>Eigenvalue equation</h3><div class="math">Av = λv ⇔ (A − λI)v = 0</div><p>For a nonzero eigenvector v, det(A − λI) = 0.</p></div>
+ <div class="card"><h3>Rank–nullity theorem</h3><div class="math">dim(ker T) + dim(im T) = dim(V)</div><p>For a linear map T from a finite-dimensional vector space V.</p></div>
+ <div class="card"><h3>Least-squares condition</h3><div class="math">AᵀA x̂ = Aᵀb</div><p>Normal equations for minimising ‖Ax − b‖₂²; uniqueness needs full column rank.</p></div>
+</div>
+<h2 style="margin-top:28px">Important theorem checklist</h2>
+<ul class="muted"><li>Elementary row operations preserve the solution set of a linear system.</li><li>A matrix is invertible iff its columns are linearly independent (for a square matrix).</li><li>Rank equals the dimension of the column space and row space.</li><li>Rank–nullity: dim ker(T) + dim im(T) = dim domain(T).</li><li>Eigenvectors for distinct eigenvalues are linearly independent.</li><li>Real symmetric matrices admit an orthonormal eigenbasis.</li></ul>
+<h2 style="margin-top:25px">Common mistakes to guard against</h2>
+<ul class="muted"><li>Assuming matrix multiplication is commutative: generally AB ≠ BA.</li><li>Confusing a pivot column with a pivot position in the reduced matrix; identify pivot columns in the original matrix for a basis of Col(A).</li><li>Calling the zero vector an eigenvector; eigenvectors must be nonzero.</li><li>Assuming every matrix is diagonalizable or has real eigenvalues.</li><li>Equating orthogonal with orthonormal; orthonormal vectors must also have unit norm.</li><li>Using a determinant test for linear independence of a non-square collection without a valid square setup.</li></ul>
+</section>
+<footer>Course shell only — detailed chapter lessons and the 10-question solution sets are intentionally not fabricated before syllabus alignment. Your progress is stored locally in this browser using localStorage. To publish on Netlify, upload this HTML file (or place it as <code>index.html</code> in a folder) using Netlify's manual deploy.</footer>
+</main></div>
+<script>
+const chapters=[
+["Systems of linear equations","Equations and unknowns; augmented matrices; elementary row operations; echelon and reduced echelon forms; pivots and free variables; consistency and solution sets.","Gaussian elimination","Back substitution","RREF","Rank and consistency"],
+["Matrices and matrix algebra","Matrix notation and dimensions; equality; addition and scalar multiplication; matrix products; transpose; identity and zero matrices; powers and block structure; inverses.","Products","Transpose","Inverse","Elementary matrices"],
+["Determinants and invertibility","2×2 determinants; permutations and sign; cofactor expansion; row-operation effects; determinant properties; invertibility criteria; geometric meaning.","Cofactors","Properties","Area and volume","Invertibility"],
+["Vectors and geometry in ℝⁿ","Vectors and coordinates; linear combinations; dot product; norms and distance; angles; orthogonality; projections; geometric interpretation.","Norms","Dot product","Projection","Orthogonal complements"],
+["Vector spaces and subspaces","Field intuition; vector-space axioms; subspaces; span; column, row, null and left-null spaces; linear combinations; basis and dimension.","Axioms","Subspaces","Span","Four fundamental spaces"],
+["Linear independence and basis","Dependence and independence; tests; pivot-column criterion; basis construction; coordinates; dimension; change of basis.","Independence","Basis","Coordinates","Change of basis"],
+["Linear transformations","Functions between vector spaces; linearity; kernel and image; matrix representation; composition; one-to-one and onto maps; isomorphisms.","Kernel","Image","Matrix representation","Composition"],
+["Rank, nullity and fundamental structure","Rank and nullity; rank–nullity theorem; row/column rank; four fundamental subspaces; solution geometry; dimension arguments.","Rank","Nullity","Rank–nullity","Subspace dimensions"],
+["Orthogonality and least squares","Orthogonal sets; Gram–Schmidt; orthonormal bases; QR idea; projections; least-squares approximation; normal equations and residuals.","Gram–Schmidt","Projection","Least squares","QR overview"],
+["Eigenvalues and eigenvectors","Characteristic polynomial; eigenspaces; algebraic and geometric multiplicity; diagonalisation; powers of matrices; symmetric matrices and spectral theorem.","Characteristic equation","Eigenspaces","Diagonalisation","Spectral theorem"],
+["Inner-product spaces and advanced structure","Abstract inner products; orthogonality in general spaces; orthogonal complements; adjoints (where relevant); positive-definite matrices; quadratic forms.","Inner products","Positive definiteness","Quadratic forms","Orthogonal decomposition"],
+["Engineering connections and synthesis","Linear systems in circuit/network models; state-space interpretation; matrix powers and discrete dynamics; coupled modes; data fitting; integrated problem solving.","Circuit models","State-space view","Modes","Mixed problems"]
+];
+const host=document.getElementById('chapters');
+chapters.forEach((c,i)=>{const id='chapter-'+i;const el=document.createElement('div');el.className='chapter';el.innerHTML=`<div class="n">${String(i+1).padStart(2,'0')}</div><div><h3>${c[0]}</h3><p>${c[1]}</p><div class="tags">${c.slice(2).map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><label class="status"><input class="check" type="checkbox" data-ch="${i}"> Done</label>`;host.appendChild(el)});
+function updateProgress(){let checks=[...document.querySelectorAll('.check')],done=checks.filter(x=>x.checked).length,p=Math.round(done/checks.length*100);document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('count').textContent=`${done} / ${checks.length} completed`;localStorage.setItem('linearLabProgress',JSON.stringify(checks.map(x=>x.checked)))}
+try{const saved=JSON.parse(localStorage.getItem('linearLabProgress')||'[]');document.querySelectorAll('.check').forEach((x,i)=>x.checked=!!saved[i])}catch(e){}document.querySelectorAll('.check').forEach(x=>x.addEventListener('change',updateProgress));updateProgress();
+const val=id=>Number(document.getElementById(id).value);const fmt=x=>Math.abs(x)<1e-10?'0':Number(x.toFixed(6)).toString();
+function gauss(){let a=val('g11'),b=val('g12'),c=val('g21'),d=val('g22'),r=val('gb1'),s=val('gb2');if([a,b,c,d,r,s].some(x=>!Number.isFinite(x))){document.getElementById('gout').textContent='Please enter finite numeric values.';return}let lines=[`Initial augmented matrix: [${a}  ${b} | ${r}]\n                         [${c}  ${d} | ${s}]`];if(Math.abs(a)<1e-12&&Math.abs(c)>1e-12){[a,c]=[c,a];[b,d]=[d,b];[r,s]=[s,r];lines.push('R₁ ↔ R₂ (swap rows to obtain a nonzero pivot).')}if(Math.abs(a)<1e-12){if(Math.abs(b)<1e-12&&Math.abs(d)<1e-12){lines.push(Math.abs(r)>1e-12||Math.abs(s)>1e-12?'No solution: a zero coefficient row has a nonzero right-hand side.':'Both equations are 0 = 0: every (x,y) is a solution.')}else lines.push('First column has no pivot. This system is singular; inspect the remaining equation(s).');document.getElementById('gout').textContent=lines.join('\n');return}let m=c/a,cc=c-m*a,dd=d-m*b,ss=s-m*r;lines.push(`R₂ ← R₂ − (${fmt(m)})R₁`);lines.push(`[${fmt(a)}  ${fmt(b)} | ${fmt(r)}]\n[${fmt(cc)}  ${fmt(dd)} | ${fmt(ss)}]`);if(Math.abs(dd)<1e-10){lines.push(Math.abs(ss)>1e-10?'Inconsistent: 0 = '+fmt(ss)+'. No solution.':'Dependent equations: infinitely many solutions (one free variable).')}else{let y=ss/dd,x=(r-b*y)/a;lines.push(`Back substitution: y = ${fmt(ss)}/${fmt(dd)} = ${fmt(y)}; x = (${fmt(r)} − ${fmt(b)}·${fmt(y)})/${fmt(a)} = ${fmt(x)}.`);lines.push(`Unique solution: (x, y) = (${fmt(x)}, ${fmt(y)}).`)}document.getElementById('gout').textContent=lines.join('\n')}
+function draw(canvasId,vectors){let cv=document.getElementById(canvasId),ctx=cv.getContext('2d'),w=cv.width,h=cv.height,scale=48,ox=w/2,oy=h/2;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#293b5d';ctx.lineWidth=1;for(let x=ox%scale;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=oy%scale;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.strokeStyle='#8b9bb8';ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();vectors.forEach(v=>{let X=ox+v.x*scale,Y=oy-v.y*scale;ctx.strokeStyle=v.color;ctx.fillStyle=v.color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(X,Y);ctx.stroke();let ang=Math.atan2(Y-oy,X-ox);ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X-10*Math.cos(ang-.45),Y-10*Math.sin(ang-.45));ctx.lineTo(X-10*Math.cos(ang+.45),Y-10*Math.sin(ang+.45));ctx.closePath();ctx.fill();ctx.font='12px system-ui';ctx.fillText(v.name,X+5,Y-6)})}
+function transform(){let a=val('ta'),b=val('tb'),c=val('tc'),d=val('td'),x=val('tx'),y=val('ty'),X=a*x+b*y,Y=c*x+d*y,det=a*d-b*c;document.getElementById('tout').textContent=`A = [[${fmt(a)}, ${fmt(b)}], [${fmt(c)}, ${fmt(d)}]]\nA·[${fmt(x)}, ${fmt(y)}]ᵀ = [${fmt(X)}, ${fmt(Y)}]ᵀ\nA e₁ = (${fmt(a)}, ${fmt(c)}); A e₂ = (${fmt(b)}, ${fmt(d)}).\ndet(A) = ${fmt(det)} ${Math.abs(det)<1e-10?'→ area collapses to zero.':'→ area scale factor is '+fmt(Math.abs(det))+'.'}`;draw('plane',[{x:1,y:0,color:'#9bb2ff',name:'e₁'},{x:0,y:1,color:'#9bb2ff',name:'e₂'},{x:a,y:c,color:'#68e3c1',name:'Ae₁'},{x:b,y:d,color:'#68e3c1',name:'Ae₂'},{x,y,color:'#f4ce82',name:'v'},{x:X,y:Y,color:'#ff929e',name:'Av'}])}
+function eigen(){let a=val('ea'),b=val('eb'),c=val('ec'),d=val('ed');if(Math.abs(b-c)>1e-8){document.getElementById('eout').textContent='For this demonstration, enter a symmetric matrix: b must equal c. The general eigenvalue problem is covered in the course.';return}let tr=a+d,disc=Math.sqrt(Math.max(0,(a-d)*(a-d)+4*b*b)),l1=(tr+disc)/2,l2=(tr-disc)/2;function vec(l){let x=b,y=l-a;if(Math.hypot(x,y)<1e-9){x=l-d;y=b}if(Math.hypot(x,y)<1e-9)return [1,0];let n=Math.hypot(x,y);return [x/n,y/n]}let v1=vec(l1),v2=vec(l2);document.getElementById('eout').textContent=`A = [[${fmt(a)}, ${fmt(b)}], [${fmt(c)}, ${fmt(d)}]]\nCharacteristic equation: λ² − (${fmt(tr)})λ + (${fmt(a*d-b*b)}) = 0\nEigenvalues: λ₁ = ${fmt(l1)}, λ₂ = ${fmt(l2)}\nUnit eigenvector directions: v₁ ≈ (${fmt(v1[0])}, ${fmt(v1[1])}), v₂ ≈ (${fmt(v2[0])}, ${fmt(v2[1])}).\nCheck: A vᵢ = λᵢ vᵢ (up to rounding).`;draw('eplane',[{x:v1[0]*2,y:v1[1]*2,color:'#68e3c1',name:'v₁'},{x:-v1[0]*2,y:-v1[1]*2,color:'#68e3c1',name:'−v₁'},{x:v2[0]*2,y:v2[1]*2,color:'#f4ce82',name:'v₂'},{x:-v2[0]*2,y:-v2[1]*2,color:'#f4ce82',name:'−v₂'}])}
+function independence(){let ux=val('ux'),uy=val('uy'),vx=val('vx'),vy=val('vy'),det=ux*vy-uy*vx,ind=Math.abs(det)>1e-9;document.getElementById('iout').textContent=`det([u v]) = (${fmt(ux)})(${fmt(vy)}) − (${fmt(uy)})(${fmt(vx)}) = ${fmt(det)}.\nParallelogram area = |det| = ${fmt(Math.abs(det))}.\nThe vectors are ${ind?'linearly independent and span ℝ².':'linearly dependent and do not span ℝ².'}`;let cv=document.getElementById('iplane'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height,s=42,ox=w/2,oy=h/2;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#293b5d';for(let xx=ox% s;xx<w;xx+=s){ctx.beginPath();ctx.moveTo(xx,0);ctx.lineTo(xx,h);ctx.stroke()}for(let yy=oy%s;yy<h;yy+=s){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}let pts=[[0,0],[ux,uy],[ux+vx,uy+vy],[vx,vy]];ctx.fillStyle='#68e3c122';ctx.strokeStyle='#68e3c1';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>{let X=ox+p[0]*s,Y=oy-p[1]*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fill();ctx.stroke();draw('iplane',[{x:ux,y:uy,color:'#9bb2ff',name:'u'},{x:vx,y:vy,color:'#f4ce82',name:'v'}]);ctx.fillStyle='#68e3c122';ctx.strokeStyle='#68e3c1';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>{let X=ox+p[0]*s,Y=oy-p[1]*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fill();ctx.stroke();}
+transform();eigen();independence();gauss();
+</script>
+</body></html>
