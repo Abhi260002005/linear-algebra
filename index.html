@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#0b1020;--panel:#121b30;--panel2:#192640;--ink:#edf2ff;--muted:#a8b6d1;--line:#2a3a59;--blue:#9bb2ff;--mint:#68e3c1;--gold:#f4ce82;--red:#ff929e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#30436d 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
 .layout{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100vh}
 aside{height:100vh;position:sticky;top:0;overflow:auto;background:#0c1427ed;border-right:1px solid var(--line);padding:23px 16px}
 .logo{font-weight:900;font-size:19px;letter-spacing:-.7px;margin:0 8px}.logo i{font-style:normal;color:var(--mint)}.sublogo{font-size:11px;color:var(--muted);margin:2px 8px 24px}
@@ -32,7 +32,15 @@ p{color:#c2cde2}.lead{max-width:770px;font-size:17px;color:#c4d0e7}
 .chapter p{font-size:13px;margin:3px 0}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tag{font-size:11px;color:#cbd8f0;background:#202d48;padding:3px 8px;border-radius:6px}.status{font-size:10px;color:var(--gold);border:1px solid #705b36;border-radius:20px;padding:3px 8px;white-space:nowrap}
 .demo{margin:15px 0;padding:19px;background:linear-gradient(145deg,#16223b,#10182a);border:1px solid #35496b;border-radius:16px}
 .demohead{display:flex;justify-content:space-between;gap:10px;align-items:start}.demo small{color:var(--muted)}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.controls label{display:grid;gap:3px;color:var(--muted);font-size:11px}.controls input{width:72px;background:#0a1325;color:white;border:1px solid #415477;border-radius:7px;padding:7px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0;align-items:end}.controls label{display:grid;gap:3px;color:var(--muted);font-size:11px}.controls input{width:72px;background:#0a1325;color:white;border:1px solid #415477;border-radius:7px;padding:7px}.controls select{background:#0a1325;color:white;border:1px solid #415477;border-radius:7px;padding:7px}
+.hscroll{overflow-x:auto;max-width:100%;margin:10px 0}
+table.aug-table{width:max-content;max-width:none;border-collapse:separate;border-spacing:8px 6px;margin:0}
+table.aug-table th,table.aug-table td{border:0;background:transparent;padding:0 2px;font-size:12px;color:var(--muted);font-weight:650}
+table.aug-table input{width:72px;background:#0a1325;color:white;border:1px solid #415477;border-radius:7px;padding:7px;text-align:center}
+table.aug-table td.bar{color:var(--blue);font-weight:800;padding:0 6px;font-size:16px}
+table.aug-table td.cell{color:var(--ink);font:14px/1.4 ui-monospace,Consolas,monospace;min-width:52px;background:#0a1325;border:1px solid #2b3c5d;border-radius:7px;padding:6px 8px;text-align:center}
+table.aug-table td.cell.pivot{border-color:var(--mint);color:var(--mint)}
+#asteps{white-space:pre}
 .output{white-space:pre-wrap;overflow:auto;background:#091120;border:1px solid #2b3c5d;border-radius:9px;padding:13px;color:#e1eaff;font:13px/1.6 ui-monospace,Consolas,monospace;min-height:44px}
 .math{font:20px Georgia,serif;text-align:center;background:#0a1427;border:1px solid #2a3c5e;border-radius:9px;padding:13px;overflow:auto;color:#f1f4ff}
 canvas{width:100%;max-width:620px;height:300px;display:block;background:#0a1324;border:1px solid #2b3c5d;border-radius:10px;margin:12px auto}
@@ -40,7 +48,7 @@ details{background:#111a2d;border:1px solid var(--line);border-radius:10px;paddi
 table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}td,th{border:1px solid var(--line);padding:8px;text-align:center}th{background:#202e4a}
 .check{accent-color:var(--mint);width:16px;height:16px;vertical-align:middle}
 footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#8492ad;font-size:12px}
-@media(max-width:820px){.layout{display:block}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;overflow:auto;gap:4px}aside nav a{white-space:nowrap}.label,.progress,.sublogo{display:none}main{padding-top:24px}.grid{grid-template-columns:1fr}.hero{padding:24px}.chapter{grid-template-columns:34px 1fr}.status{grid-column:2;justify-self:start}}
+@media(max-width:820px){.layout{display:block;max-width:100vw}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;overflow:auto;gap:4px;max-width:100%}aside nav a{white-space:nowrap}.label,.progress,.sublogo{display:none}main{padding-top:24px;min-width:0;max-width:100%}.grid{grid-template-columns:1fr}.hero{padding:24px}.chapter{grid-template-columns:34px 1fr}.status{grid-column:2;justify-self:start}.demo{min-width:0;padding:14px}.hscroll{max-width:100%;overscroll-behavior-x:contain}table.aug-table input{width:76px;font-size:16px;padding:8px 6px}table.aug-table td.cell{font-size:15px;min-width:68px;padding:8px}.controls select,.controls input{font-size:16px}}
 </style>
 </head>
 <body>
@@ -52,7 +60,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#
   <div class="label">Your progress</div>
   <div class="progress"><div style="display:flex;justify-content:space-between"><span>Chapters completed</span><b id="pct">0%</b></div><div class="track"><div class="bar" id="bar"></div></div><span id="count">0 / 0 completed</span></div>
   <div class="label">Jump to demos</div>
-  <nav><a href="#gauss">Gaussian elimination</a><a href="#transform">Matrix transformations</a><a href="#eigen">Eigenvalues</a><a href="#independence">Independence</a></nav>
+  <nav><a href="#gauss">Gaussian elimination</a><a href="#augmented">Augmented matrix</a><a href="#transform">Matrix transformations</a><a href="#eigen">Eigenvalues</a><a href="#independence">Independence</a></nav>
 </aside>
 <main>
 <div class="top"><span>FIRST-YEAR ENGINEERING MATHEMATICS · COURSE DESIGN</span><span class="pill">Provisional structure · 0.1</span></div>
@@ -75,13 +83,13 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#
 <p class="muted">Use the controls to change the mathematical objects. These compact demos illustrate central ideas; the course lessons will supply the full proofs, edge cases and general theory.</p>
 
 <div class="demo" id="gauss">
- <div class="demohead"><div><h3>1. Gaussian elimination</h3><small>Row-reduce a 2 × 2 augmented system and inspect the operations.</small></div><span class="pill">Systems</span></div>
+ <div class="demohead"><div><h3>1. Gaussian elimination</h3><small>Row-reduce a 2 × 2 augmented system and classify its solution set.</small></div><span class="pill">Systems</span></div>
  <div class="controls">
   <label>a₁₁<input id="g11" type="number" value="2" step="any"></label><label>a₁₂<input id="g12" type="number" value="1" step="any"></label><label>b₁<input id="gb1" type="number" value="5" step="any"></label>
   <label>a₂₁<input id="g21" type="number" value="1" step="any"></label><label>a₂₂<input id="g22" type="number" value="-1" step="any"></label><label>b₂<input id="gb2" type="number" value="1" step="any"></label>
  </div>
  <button class="btn primary" onclick="gauss()">Perform elimination</button><div class="output" id="gout" aria-live="polite">Choose coefficients and press Perform elimination.</div>
- <p class="muted">The demo uses row swaps when needed and detects a zero pivot. For a 2 × 2 system, a unique solution exists exactly when the coefficient matrix has nonzero determinant.</p>
+ <p class="muted">The demo swaps rows when a pivot is missing, including a pivot in column 2 when column 1 is entirely zero. It separates a unique solution, infinitely many solutions (the free variable is named), and no solution. A value within 10⁻⁹ of zero is treated as zero, and the printed numbers use that same test. For a 2 × 2 system, a unique solution exists exactly when the coefficient matrix has nonzero determinant. Larger systems are in the augmented matrix calculator below.</p>
 </div>
 
 <div class="demo" id="transform">
@@ -92,7 +100,7 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#
  </div>
  <button class="btn primary" onclick="transform()">Apply transformation</button><div class="output" id="tout">T(x,y) = (2, 1). Determinant = 1.</div>
  <canvas id="plane" width="620" height="300" aria-label="Coordinate plane showing original and transformed basis vectors"></canvas>
- <small class="muted">Blue: standard basis vectors e₁ and e₂. Mint: their images under A. Gold: chosen vector and its image. A negative determinant reverses orientation; determinant zero collapses the plane to a line or point.</small>
+ <small class="muted">Blue: standard basis vectors e₁ and e₂. Mint: their images Ae₁ and Ae₂. Gold: the chosen vector v. Red: its image Av. A negative determinant reverses orientation; determinant zero collapses the plane to a line or point.</small>
 </div>
 
 <div class="demo" id="eigen">
@@ -114,6 +122,45 @@ footer{margin-top:65px;border-top:1px solid var(--line);padding-top:18px;color:#
  <button class="btn primary" onclick="independence()">Check independence</button><div class="output" id="iout">det[u v] = 5. The vectors are linearly independent.</div>
  <canvas id="iplane" width="620" height="300" aria-label="Two vectors and their parallelogram"></canvas>
  <p class="muted">For two vectors in ℝ², a nonzero determinant means they are linearly independent and span the plane. A zero determinant means the parallelogram has zero area and the vectors are dependent. In higher dimensions, use rank or the definition rather than this 2D picture alone.</p>
+</div>
+
+<div class="demo" id="augmented">
+ <div class="demohead"><div><h3>5. Augmented matrix</h3><small>Enter a linear system, apply elementary row operations, and reduce it.</small></div><span class="pill">Systems</span></div>
+ <div class="controls">
+  <label>Equations<input id="aug-rows" type="number" min="1" max="6" value="2" step="1"></label>
+  <label>Unknowns<input id="aug-cols" type="number" min="1" max="6" value="2" step="1"></label>
+  <button class="btn" type="button" onclick="augResize()">Apply size</button>
+ </div>
+ <p class="muted">Type the coefficients and the right-hand side. The bar separates the coefficient matrix from the constants. On a narrow screen, scroll the grid sideways; the rest of the page stays put.</p>
+ <div class="hscroll" id="aug-entry-scroll"></div>
+ <button class="btn primary" type="button" onclick="augLoad()">Use these entries</button>
+ <h3 style="margin-top:16px">Working matrix</h3>
+ <p class="muted" id="alegend">Mint marks a pivot position once the working matrix is in echelon form.</p>
+ <div class="hscroll" id="aug-view"></div>
+ <div class="controls">
+  <label>Swap row<select id="sw1"></select></label>
+  <label>with<select id="sw2"></select></label>
+  <button class="btn" type="button" onclick="augSwap()">Interchange</button>
+ </div>
+ <div class="controls">
+  <label>Scale row<select id="sc1"></select></label>
+  <label>by k<input id="sck" type="number" value="1" step="any"></label>
+  <button class="btn" type="button" onclick="augScale()">Scale</button>
+ </div>
+ <div class="controls">
+  <label>Target row<select id="rp1"></select></label>
+  <label>k<input id="rpk" type="number" value="1" step="any"></label>
+  <label>source row<select id="rp2"></select></label>
+  <button class="btn" type="button" onclick="augReplace()">Rᵢ ← Rᵢ + k Rⱼ</button>
+ </div>
+ <div class="controls">
+  <button class="btn primary" type="button" onclick="augEliminate('ref')">Gaussian elimination (REF)</button>
+  <button class="btn primary" type="button" onclick="augEliminate('rref')">Reduced row echelon form</button>
+  <button class="btn" type="button" onclick="augRestore()">Restore entered system</button>
+ </div>
+ <div class="hscroll"><div class="output" id="asteps" aria-live="polite">Row operations and intermediate matrices appear here.</div></div>
+ <div class="output" id="asum">The solution type, pivot columns, and free variables appear here.</div>
+ <p class="muted">Interchange swaps two rows. Scaling multiplies a row by a nonzero number. Replacement adds a multiple of one row to a different row. Those three operations do not change the solution set. Gaussian elimination clears below each pivot. Reduced row echelon form also makes each pivot 1 and clears above it. Entries within 10⁻⁹ of zero are treated as zero. Pivot columns and the solution are read from the reduced form of the current working system. Decimals are shown in place of exact fractions.</p>
 </div>
 </section>
 
@@ -166,12 +213,569 @@ const host=document.getElementById('chapters');
 chapters.forEach((c,i)=>{const id='chapter-'+i;const el=document.createElement('div');el.className='chapter';el.innerHTML=`<div class="n">${String(i+1).padStart(2,'0')}</div><div><h3>${c[0]}</h3><p>${c[1]}</p><div class="tags">${c.slice(2).map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><label class="status"><input class="check" type="checkbox" data-ch="${i}"> Done</label>`;host.appendChild(el)});
 function updateProgress(){let checks=[...document.querySelectorAll('.check')],done=checks.filter(x=>x.checked).length,p=Math.round(done/checks.length*100);document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';document.getElementById('count').textContent=`${done} / ${checks.length} completed`;localStorage.setItem('linearLabProgress',JSON.stringify(checks.map(x=>x.checked)))}
 try{const saved=JSON.parse(localStorage.getItem('linearLabProgress')||'[]');document.querySelectorAll('.check').forEach((x,i)=>x.checked=!!saved[i])}catch(e){}document.querySelectorAll('.check').forEach(x=>x.addEventListener('change',updateProgress));updateProgress();
-const val=id=>Number(document.getElementById(id).value);const fmt=x=>Math.abs(x)<1e-10?'0':Number(x.toFixed(6)).toString();
-function gauss(){let a=val('g11'),b=val('g12'),c=val('g21'),d=val('g22'),r=val('gb1'),s=val('gb2');if([a,b,c,d,r,s].some(x=>!Number.isFinite(x))){document.getElementById('gout').textContent='Please enter finite numeric values.';return}let lines=[`Initial augmented matrix: [${a}  ${b} | ${r}]\n                         [${c}  ${d} | ${s}]`];if(Math.abs(a)<1e-12&&Math.abs(c)>1e-12){[a,c]=[c,a];[b,d]=[d,b];[r,s]=[s,r];lines.push('R₁ ↔ R₂ (swap rows to obtain a nonzero pivot).')}if(Math.abs(a)<1e-12){if(Math.abs(b)<1e-12&&Math.abs(d)<1e-12){lines.push(Math.abs(r)>1e-12||Math.abs(s)>1e-12?'No solution: a zero coefficient row has a nonzero right-hand side.':'Both equations are 0 = 0: every (x,y) is a solution.')}else lines.push('First column has no pivot. This system is singular; inspect the remaining equation(s).');document.getElementById('gout').textContent=lines.join('\n');return}let m=c/a,cc=c-m*a,dd=d-m*b,ss=s-m*r;lines.push(`R₂ ← R₂ − (${fmt(m)})R₁`);lines.push(`[${fmt(a)}  ${fmt(b)} | ${fmt(r)}]\n[${fmt(cc)}  ${fmt(dd)} | ${fmt(ss)}]`);if(Math.abs(dd)<1e-10){lines.push(Math.abs(ss)>1e-10?'Inconsistent: 0 = '+fmt(ss)+'. No solution.':'Dependent equations: infinitely many solutions (one free variable).')}else{let y=ss/dd,x=(r-b*y)/a;lines.push(`Back substitution: y = ${fmt(ss)}/${fmt(dd)} = ${fmt(y)}; x = (${fmt(r)} − ${fmt(b)}·${fmt(y)})/${fmt(a)} = ${fmt(x)}.`);lines.push(`Unique solution: (x, y) = (${fmt(x)}, ${fmt(y)}).`)}document.getElementById('gout').textContent=lines.join('\n')}
-function draw(canvasId,vectors){let cv=document.getElementById(canvasId),ctx=cv.getContext('2d'),w=cv.width,h=cv.height,scale=48,ox=w/2,oy=h/2;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#293b5d';ctx.lineWidth=1;for(let x=ox%scale;x<w;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=oy%scale;y<h;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.strokeStyle='#8b9bb8';ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(w,oy);ctx.moveTo(ox,0);ctx.lineTo(ox,h);ctx.stroke();vectors.forEach(v=>{let X=ox+v.x*scale,Y=oy-v.y*scale;ctx.strokeStyle=v.color;ctx.fillStyle=v.color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(X,Y);ctx.stroke();let ang=Math.atan2(Y-oy,X-ox);ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X-10*Math.cos(ang-.45),Y-10*Math.sin(ang-.45));ctx.lineTo(X-10*Math.cos(ang+.45),Y-10*Math.sin(ang+.45));ctx.closePath();ctx.fill();ctx.font='12px system-ui';ctx.fillText(v.name,X+5,Y-6)})}
-function transform(){let a=val('ta'),b=val('tb'),c=val('tc'),d=val('td'),x=val('tx'),y=val('ty'),X=a*x+b*y,Y=c*x+d*y,det=a*d-b*c;document.getElementById('tout').textContent=`A = [[${fmt(a)}, ${fmt(b)}], [${fmt(c)}, ${fmt(d)}]]\nA·[${fmt(x)}, ${fmt(y)}]ᵀ = [${fmt(X)}, ${fmt(Y)}]ᵀ\nA e₁ = (${fmt(a)}, ${fmt(c)}); A e₂ = (${fmt(b)}, ${fmt(d)}).\ndet(A) = ${fmt(det)} ${Math.abs(det)<1e-10?'→ area collapses to zero.':'→ area scale factor is '+fmt(Math.abs(det))+'.'}`;draw('plane',[{x:1,y:0,color:'#9bb2ff',name:'e₁'},{x:0,y:1,color:'#9bb2ff',name:'e₂'},{x:a,y:c,color:'#68e3c1',name:'Ae₁'},{x:b,y:d,color:'#68e3c1',name:'Ae₂'},{x,y,color:'#f4ce82',name:'v'},{x:X,y:Y,color:'#ff929e',name:'Av'}])}
-function eigen(){let a=val('ea'),b=val('eb'),c=val('ec'),d=val('ed');if(Math.abs(b-c)>1e-8){document.getElementById('eout').textContent='For this demonstration, enter a symmetric matrix: b must equal c. The general eigenvalue problem is covered in the course.';return}let tr=a+d,disc=Math.sqrt(Math.max(0,(a-d)*(a-d)+4*b*b)),l1=(tr+disc)/2,l2=(tr-disc)/2;function vec(l){let x=b,y=l-a;if(Math.hypot(x,y)<1e-9){x=l-d;y=b}if(Math.hypot(x,y)<1e-9)return [1,0];let n=Math.hypot(x,y);return [x/n,y/n]}let v1=vec(l1),v2=vec(l2);document.getElementById('eout').textContent=`A = [[${fmt(a)}, ${fmt(b)}], [${fmt(c)}, ${fmt(d)}]]\nCharacteristic equation: λ² − (${fmt(tr)})λ + (${fmt(a*d-b*b)}) = 0\nEigenvalues: λ₁ = ${fmt(l1)}, λ₂ = ${fmt(l2)}\nUnit eigenvector directions: v₁ ≈ (${fmt(v1[0])}, ${fmt(v1[1])}), v₂ ≈ (${fmt(v2[0])}, ${fmt(v2[1])}).\nCheck: A vᵢ = λᵢ vᵢ (up to rounding).`;draw('eplane',[{x:v1[0]*2,y:v1[1]*2,color:'#68e3c1',name:'v₁'},{x:-v1[0]*2,y:-v1[1]*2,color:'#68e3c1',name:'−v₁'},{x:v2[0]*2,y:v2[1]*2,color:'#f4ce82',name:'v₂'},{x:-v2[0]*2,y:-v2[1]*2,color:'#f4ce82',name:'−v₂'}])}
-function independence(){let ux=val('ux'),uy=val('uy'),vx=val('vx'),vy=val('vy'),det=ux*vy-uy*vx,ind=Math.abs(det)>1e-9;document.getElementById('iout').textContent=`det([u v]) = (${fmt(ux)})(${fmt(vy)}) − (${fmt(uy)})(${fmt(vx)}) = ${fmt(det)}.\nParallelogram area = |det| = ${fmt(Math.abs(det))}.\nThe vectors are ${ind?'linearly independent and span ℝ².':'linearly dependent and do not span ℝ².'}`;let cv=document.getElementById('iplane'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height,s=42,ox=w/2,oy=h/2;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#293b5d';for(let xx=ox% s;xx<w;xx+=s){ctx.beginPath();ctx.moveTo(xx,0);ctx.lineTo(xx,h);ctx.stroke()}for(let yy=oy%s;yy<h;yy+=s){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}let pts=[[0,0],[ux,uy],[ux+vx,uy+vy],[vx,vy]];ctx.fillStyle='#68e3c122';ctx.strokeStyle='#68e3c1';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>{let X=ox+p[0]*s,Y=oy-p[1]*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fill();ctx.stroke();draw('iplane',[{x:ux,y:uy,color:'#9bb2ff',name:'u'},{x:vx,y:vy,color:'#f4ce82',name:'v'}]);ctx.fillStyle='#68e3c122';ctx.strokeStyle='#68e3c1';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>{let X=ox+p[0]*s,Y=oy-p[1]*s;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fill();ctx.stroke();}
-transform();eigen();independence();gauss();
+const EPS = 1e-9;
+const PLANE_SCALE = 48;
+const val = id => Number(document.getElementById(id).value);
+function isZero(x) { return Math.abs(x) <= EPS; }
+function fmt(x) {
+  if (!Number.isFinite(x)) return 'NaN';
+  if (isZero(x)) return '0';
+  const shown = Number(x.toPrecision(12));
+  const text = String(shown);
+  if (text === '0' || text === '-0') return x.toExponential(6);
+  return text;
+}
+function sub(n) {
+  const glyphs = '₀₁₂₃₄₅₆₇₈₉';
+  return String(n).replace(/\d/g, d => glyphs[d]);
+}
+function varName(j) { return 'x' + sub(j + 1); }
+function rowLabel(i) { return 'R' + sub(i + 1); }
+function cloneM(M) { return M.map(row => row.slice()); }
+function snapMatrix(M) {
+  for (const row of M) {
+    for (let j = 0; j < row.length; j++) if (isZero(row[j])) row[j] = 0;
+  }
+}
+function fmtAug(M) {
+  const text = M.map(row => row.map(fmt));
+  const width = text[0].map((_, j) => Math.max(...text.map(row => row[j].length)));
+  const pad = (s, w) => s.length >= w ? s : ' '.repeat(w - s.length) + s;
+  return text.map(row => {
+    const left = row.slice(0, -1).map((s, j) => pad(s, width[j])).join('  ');
+    return '[ ' + left + ' | ' + pad(row[row.length - 1], width[width.length - 1]) + ' ]';
+  }).join('\n');
+}
+function formatAffine(constant, terms) {
+  const live = terms.filter(t => !isZero(t.coeff));
+  if (!live.length) return fmt(constant);
+  const bits = [];
+  if (!isZero(constant)) bits.push(fmt(constant));
+  for (const t of live) {
+    const neg = t.coeff < 0;
+    const mag = Math.abs(t.coeff);
+    const body = isZero(mag - 1) ? t.name : fmt(mag) + ' ' + t.name;
+    if (!bits.length) bits.push(neg ? '− ' + body : body);
+    else bits.push((neg ? '− ' : '+ ') + body);
+  }
+  return bits.join(' ');
+}
+function finiteInputs(ids) {
+  const nums = ids.map(val);
+  return nums.every(Number.isFinite) ? nums : null;
+}
+
+function gauss() {
+  const nums = finiteInputs(['g11', 'g12', 'gb1', 'g21', 'g22', 'gb2']);
+  const out = document.getElementById('gout');
+  if (!nums) { out.textContent = 'Please enter finite numeric values.'; return; }
+  const M = [[nums[0], nums[1], nums[2]], [nums[3], nums[4], nums[5]]];
+  const lines = ['Initial augmented matrix:', fmtAug(M)];
+  if (isZero(M[0][0]) && !isZero(M[1][0])) {
+    [M[0], M[1]] = [M[1], M[0]];
+    lines.push('R₁ ↔ R₂ (swap rows to obtain a nonzero pivot in column 1).', fmtAug(M));
+  }
+  if (isZero(M[0][0])) {
+    lines.push('Column 1, the coefficient of x, has no pivot.');
+    if (isZero(M[0][1]) && isZero(M[1][1])) {
+      if (!isZero(M[0][2]) || !isZero(M[1][2])) lines.push('No solution: a row of zeros equals a nonzero number.');
+      else lines.push('Both rows are 0 = 0. The system is consistent and both variables are free.', 'Infinitely many solutions: x = s, y = t, with s, t ∈ ℝ.');
+      out.textContent = lines.join('\n');
+      return;
+    }
+    if (isZero(M[0][1])) {
+      [M[0], M[1]] = [M[1], M[0]];
+      lines.push('R₁ ↔ R₂ (swap rows to obtain a nonzero pivot in column 2).', fmtAug(M));
+    }
+    const pivot = M[0][1];
+    const factor = M[1][1] / pivot;
+    if (!isZero(factor)) {
+      M[1] = M[1].map((value, j) => value - factor * M[0][j]);
+      snapMatrix(M);
+      lines.push('R₂ ← R₂ − (' + fmt(factor) + ') R₁', fmtAug(M));
+    } else lines.push('Row 2 already has a zero in the pivot column.', fmtAug(M));
+    if (!isZero(M[1][2])) {
+      lines.push('Inconsistent: the second row is 0 = ' + fmt(M[1][2]) + '. No solution.');
+    } else {
+      const y = M[0][2] / pivot;
+      lines.push('Pivot position: row 1, column 2 (variable y).', 'Free variable: x, because column 1 has no pivot.', 'Infinitely many solutions: x = t, y = ' + fmt(y) + ', with t ∈ ℝ.');
+    }
+    out.textContent = lines.join('\n');
+    return;
+  }
+  const factor = M[1][0] / M[0][0];
+  if (!isZero(factor)) {
+    M[1] = M[1].map((value, j) => value - factor * M[0][j]);
+    snapMatrix(M);
+    lines.push('R₂ ← R₂ − (' + fmt(factor) + ') R₁', fmtAug(M));
+  } else lines.push('Row 2 already has a zero in column 1, so no multiple of row 1 is subtracted.', fmtAug(M));
+  if (isZero(M[1][1])) {
+    if (!isZero(M[1][2])) lines.push('Inconsistent: the second row is 0 = ' + fmt(M[1][2]) + '. No solution.');
+    else {
+      const x0 = M[0][2] / M[0][0];
+      const slope = -M[0][1] / M[0][0];
+      lines.push('Pivot position: row 1, column 1 (variable x).', 'Free variable: y, because column 2 has no pivot.', 'Infinitely many solutions: y = t, x = ' + formatAffine(x0, [{coeff: slope, name: 't'}]) + ', with t ∈ ℝ.');
+    }
+  } else {
+    const y = M[1][2] / M[1][1];
+    const x = (M[0][2] - M[0][1] * y) / M[0][0];
+    lines.push('Back substitution: y = ' + fmt(M[1][2]) + ' / ' + fmt(M[1][1]) + ' = ' + fmt(y) + '.');
+    lines.push('x = (' + fmt(M[0][2]) + ' − (' + fmt(M[0][1]) + ') · (' + fmt(y) + ')) / ' + fmt(M[0][0]) + ' = ' + fmt(x) + '.');
+    lines.push('Unique solution: (x, y) = (' + fmt(x) + ', ' + fmt(y) + ').', 'Both columns are pivot columns, so there is no free variable.');
+  }
+  out.textContent = lines.join('\n');
+}
+
+function draw(canvasId, vectors) {
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height, scale = PLANE_SCALE, ox = w / 2, oy = h / 2;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#293b5d';
+  ctx.lineWidth = 1;
+  for (let x = ox % scale; x < w; x += scale) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = oy % scale; y < h; y += scale) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  ctx.strokeStyle = '#8b9bb8';
+  ctx.beginPath();
+  ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h);
+  ctx.stroke();
+  vectors.forEach(v => {
+    const X = ox + v.x * scale, Y = oy - v.y * scale;
+    ctx.strokeStyle = v.color;
+    ctx.fillStyle = v.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy);
+    ctx.lineTo(X, Y);
+    ctx.stroke();
+    const ang = Math.atan2(Y - oy, X - ox);
+    ctx.beginPath();
+    ctx.moveTo(X, Y);
+    ctx.lineTo(X - 10 * Math.cos(ang - .45), Y - 10 * Math.sin(ang - .45));
+    ctx.lineTo(X - 10 * Math.cos(ang + .45), Y - 10 * Math.sin(ang + .45));
+    ctx.closePath();
+    ctx.fill();
+    ctx.font = '12px system-ui';
+    ctx.fillText(v.name, X + 5, Y - 6);
+  });
+  return {ctx, ox, oy, scale};
+}
+function transform() {
+  const nums = finiteInputs(['ta', 'tb', 'tc', 'td', 'tx', 'ty']);
+  const out = document.getElementById('tout');
+  if (!nums) { out.textContent = 'Please enter finite numeric values.'; return; }
+  const [a, b, c, d, x, y] = nums;
+  const X = a * x + b * y, Y = c * x + d * y, det = a * d - b * c;
+  out.textContent = `A = [[${fmt(a)}, ${fmt(b)}], [${fmt(c)}, ${fmt(d)}]]\nA·[${fmt(x)}, ${fmt(y)}]ᵀ = [${fmt(X)}, ${fmt(Y)}]ᵀ\nA e₁ = (${fmt(a)}, ${fmt(c)}); A e₂ = (${fmt(b)}, ${fmt(d)}).\ndet(A) = ${fmt(det)} ${isZero(det) ? '→ area collapses to zero.' : '→ area scale factor is ' + fmt(Math.abs(det)) + '.'}`;
+  draw('plane', [{x: 1, y: 0, color: '#9bb2ff', name: 'e₁'}, {x: 0, y: 1, color: '#9bb2ff', name: 'e₂'}, {x: a, y: c, color: '#68e3c1', name: 'Ae₁'}, {x: b, y: d, color: '#68e3c1', name: 'Ae₂'}, {x, y, color: '#f4ce82', name: 'v'}, {x: X, y: Y, color: '#ff929e', name: 'Av'}]);
+}
+function eigen() {
+  const nums = finiteInputs(['ea', 'eb', 'ec', 'ed']);
+  const out = document.getElementById('eout');
+  if (!nums) { out.textContent = 'Please enter finite numeric values.'; return; }
+  const [a, b, c, d] = nums;
+  if (!isZero(b - c)) {
+    out.textContent = 'For this demonstration, enter a symmetric matrix: b must equal c. The general eigenvalue problem is covered in the course.';
+    return;
+  }
+  const off = (b + c) / 2;
+  const tr = a + d;
+  const det = a * d - off * off;
+  const disc = Math.sqrt(Math.max(0, (a - d) * (a - d) + 4 * off * off));
+  let l1 = (tr + disc) / 2, l2 = (tr - disc) / 2;
+  function unitEigen(lambda) {
+    let x = off, y = lambda - a;
+    if (Math.hypot(x, y) <= EPS) { x = lambda - d; y = off; }
+    const n = Math.hypot(x, y);
+    if (n <= EPS) return [1, 0];
+    return [x / n, y / n];
+  }
+  let v1, v2, repeated = false;
+  if (isZero(l1 - l2)) {
+    repeated = true;
+    l1 = l2 = tr / 2;
+    v1 = [1, 0];
+    v2 = [0, 1];
+  } else {
+    v1 = unitEigen(l1);
+    v2 = unitEigen(l2);
+    if (Math.abs(v1[0] * v2[0] + v1[1] * v2[1]) > 1e-6) v2 = [-v1[1], v1[0]];
+  }
+  const apply = v => [a * v[0] + off * v[1], off * v[0] + d * v[1]];
+  const pair = v => '(' + fmt(v[0]) + ', ' + fmt(v[1]) + ')';
+  const residual = (v, lambda) => {
+    const Av = apply(v), lv = [lambda * v[0], lambda * v[1]];
+    return {Av, lv, diff: [Av[0] - lv[0], Av[1] - lv[1]]};
+  };
+  const r1 = residual(v1, l1), r2 = residual(v2, l2);
+  const dot = v1[0] * v2[0] + v1[1] * v2[1];
+  const lines = [
+    'A = [[' + fmt(a) + ', ' + fmt(off) + '], [' + fmt(off) + ', ' + fmt(d) + ']]',
+    'Characteristic equation: λ² − (' + fmt(tr) + ')λ + (' + fmt(det) + ') = 0',
+    'Eigenvalues: λ₁ = ' + fmt(l1) + ', λ₂ = ' + fmt(l2)
+  ];
+  if (repeated) lines.push('Repeated eigenvalue. The eigenspace is all of ℝ², so one orthonormal eigenbasis is the standard basis e₁, e₂.');
+  lines.push(
+    'Unit eigenvectors: v₁ = ' + pair(v1) + ', v₂ = ' + pair(v2) + '.',
+    'v₁ · v₂ = ' + fmt(dot) + '; ‖v₁‖ = ' + fmt(Math.hypot(v1[0], v1[1])) + '; ‖v₂‖ = ' + fmt(Math.hypot(v2[0], v2[1])) + '.',
+    'A v₁ = ' + pair(r1.Av) + ',  λ₁ v₁ = ' + pair(r1.lv) + ',  A v₁ − λ₁ v₁ = ' + pair(r1.diff) + '.',
+    'A v₂ = ' + pair(r2.Av) + ',  λ₂ v₂ = ' + pair(r2.lv) + ',  A v₂ − λ₂ v₂ = ' + pair(r2.diff) + '.'
+  );
+  out.textContent = lines.join('\n');
+  draw('eplane', [{x: v1[0] * 2, y: v1[1] * 2, color: '#68e3c1', name: 'v₁'}, {x: -v1[0] * 2, y: -v1[1] * 2, color: '#68e3c1', name: '−v₁'}, {x: v2[0] * 2, y: v2[1] * 2, color: '#f4ce82', name: 'v₂'}, {x: -v2[0] * 2, y: -v2[1] * 2, color: '#f4ce82', name: '−v₂'}]);
+}
+function independence() {
+  const nums = finiteInputs(['ux', 'uy', 'vx', 'vy']);
+  const out = document.getElementById('iout');
+  if (!nums) { out.textContent = 'Please enter finite numeric values.'; return; }
+  const [ux, uy, vx, vy] = nums;
+  const det = ux * vy - uy * vx;
+  const independent = !isZero(det);
+  out.textContent = `det([u v]) = (${fmt(ux)})(${fmt(vy)}) − (${fmt(uy)})(${fmt(vx)}) = ${fmt(det)}.\nParallelogram area = |det| = ${fmt(Math.abs(det))}.\nThe vectors are ${independent ? 'linearly independent and span ℝ².' : 'linearly dependent and do not span ℝ².'}`;
+  const plane = draw('iplane', [{x: ux, y: uy, color: '#9bb2ff', name: 'u'}, {x: vx, y: vy, color: '#f4ce82', name: 'v'}]);
+  const pts = [[0, 0], [ux, uy], [ux + vx, uy + vy], [vx, vy]];
+  plane.ctx.fillStyle = '#68e3c122';
+  plane.ctx.strokeStyle = '#68e3c1';
+  plane.ctx.lineWidth = 2;
+  plane.ctx.beginPath();
+  pts.forEach((p, i) => {
+    const X = plane.ox + p[0] * plane.scale, Y = plane.oy - p[1] * plane.scale;
+    if (i) plane.ctx.lineTo(X, Y); else plane.ctx.moveTo(X, Y);
+  });
+  plane.ctx.closePath();
+  plane.ctx.fill();
+  plane.ctx.stroke();
+}
+
+let augEntered = null;
+let augWork = null;
+const augLog = [];
+function swapRows(M, i, j) { const hold = M[i]; M[i] = M[j]; M[j] = hold; }
+function scaleRow(M, i, k) { for (let j = 0; j < M[i].length; j++) M[i][j] *= k; snapMatrix(M); }
+function addRow(M, i, source, k) { for (let j = 0; j < M[i].length; j++) M[i][j] += k * M[source][j]; snapMatrix(M); }
+function reduceMatrix(M, mode) {
+  const steps = [];
+  const m = M.length, n = M[0].length - 1;
+  let pivotRow = 0;
+  for (let col = 0; col < n && pivotRow < m; col++) {
+    let sel = -1;
+    for (let i = pivotRow; i < m; i++) if (!isZero(M[i][col])) { sel = i; break; }
+    if (sel < 0) continue;
+    if (sel !== pivotRow) {
+      swapRows(M, pivotRow, sel);
+      steps.push(rowLabel(pivotRow + 1) + ' ↔ ' + rowLabel(sel + 1), fmtAug(M));
+    }
+    if (mode === 'rref' && !isZero(M[pivotRow][col] - 1)) {
+      const k = 1 / M[pivotRow][col];
+      scaleRow(M, pivotRow, k);
+      steps.push(rowLabel(pivotRow + 1) + ' ← (' + fmt(k) + ') ' + rowLabel(pivotRow + 1), fmtAug(M));
+    }
+    for (let i = 0; i < m; i++) {
+      if (i === pivotRow) continue;
+      if (mode === 'ref' && i < pivotRow) continue;
+      const factor = M[i][col] / M[pivotRow][col];
+      if (isZero(factor)) continue;
+      addRow(M, i, pivotRow, -factor);
+      steps.push(rowLabel(i + 1) + ' ← ' + rowLabel(i + 1) + ' − (' + fmt(factor) + ') ' + rowLabel(pivotRow + 1), fmtAug(M));
+    }
+    pivotRow++;
+  }
+  snapMatrix(M);
+  return steps;
+}
+function rrefPivots(M) {
+  const n = M[0].length - 1;
+  const pivots = [];
+  let previous = -1, zeroRow = false;
+  for (let i = 0; i < M.length; i++) {
+    let lead = -1;
+    for (let j = 0; j < n; j++) if (!isZero(M[i][j])) { lead = j; break; }
+    const rhs = M[i][n];
+    if (lead < 0) {
+      if (!isZero(rhs)) return {inconsistent: true, row: i, rhs, pivots};
+      zeroRow = true;
+      continue;
+    }
+    if (zeroRow || lead <= previous) return null;
+    if (!isZero(M[i][lead] - 1)) return null;
+    for (let r = 0; r < M.length; r++) if (r !== i && !isZero(M[r][lead])) return null;
+    pivots.push({row: i, col: lead});
+    previous = lead;
+  }
+  return {inconsistent: false, pivots};
+}
+function echelonPivots(M) {
+  const n = M[0].length - 1;
+  const pivots = [];
+  let previous = -1, zeroRow = false;
+  for (let i = 0; i < M.length; i++) {
+    let lead = -1;
+    for (let j = 0; j < n; j++) if (!isZero(M[i][j])) { lead = j; break; }
+    if (lead < 0) {
+      zeroRow = true;
+      continue;
+    }
+    if (zeroRow || lead <= previous) return null;
+    for (let r = i + 1; r < M.length; r++) if (!isZero(M[r][lead])) return null;
+    pivots.push({row: i, col: lead});
+    previous = lead;
+  }
+  return pivots;
+}
+function describeSolution(work) {
+  const R = cloneM(work);
+  reduceMatrix(R, 'rref');
+  const info = rrefPivots(R);
+  const n = R[0].length - 1;
+  const lines = ['Reduced form used to read pivots and the solution:', fmtAug(R)];
+  if (!info) return lines.concat('The reduced matrix could not be certified. No solution is displayed.').join('\n');
+  if (info.inconsistent) {
+    lines.push('A pivot appears in the constant column: row ' + (info.row + 1) + ' is 0 = ' + fmt(info.rhs) + '.');
+    lines.push('The system has no solution.');
+    lines.push('Pivot columns before that contradiction: ' + (info.pivots.length ? info.pivots.map(p => varName(p.col)).join(', ') : 'none') + '.');
+    return lines.join('\n');
+  }
+  const free = [];
+  for (let j = 0; j < n; j++) if (!info.pivots.some(p => p.col === j)) free.push(j);
+  const params = free.map((_, k) => 'stuvwp'[k] || ('t' + sub(k + 1)));
+  lines.push('Rank of the coefficient matrix: ' + info.pivots.length + '.');
+  lines.push('Pivot columns: ' + (info.pivots.length ? info.pivots.map(p => varName(p.col) + ' (row ' + (p.row + 1) + ', column ' + (p.col + 1) + ')').join('; ') : 'none') + '.');
+  lines.push('Free variables: ' + (free.length ? free.map((j, k) => varName(j) + ' = ' + params[k]).join(', ') : 'none') + '.');
+  if (!free.length) lines.push('Unique solution.');
+  else lines.push('Infinitely many solutions, with ' + free.length + ' free ' + (free.length === 1 ? 'variable' : 'variables') + '.');
+  const sol = Array.from({length: n}, () => ({c: 0, t: free.map(() => 0)}));
+  free.forEach((j, k) => { sol[j].t[k] = 1; });
+  info.pivots.forEach(p => {
+    sol[p.col].c = R[p.row][n];
+    free.forEach((j, k) => { sol[p.col].t[k] = -R[p.row][j]; });
+  });
+  for (let j = 0; j < n; j++) {
+    const k = free.indexOf(j);
+    if (k >= 0) lines.push(varName(j) + ' = ' + params[k] + '.');
+    else lines.push(varName(j) + ' = ' + formatAffine(sol[j].c, free.map((_, t) => ({coeff: sol[j].t[t], name: params[t]}))) + '.');
+  }
+  if (free.length) lines.push('Parameters range over ℝ.');
+  const trials = [free.map(() => 0)];
+  free.forEach((_, k) => { const t = free.map(() => 0); t[k] = 1; trials.push(t); });
+  let maxResidual = 0;
+  trials.forEach(trial => {
+    const x = sol.map(comp => comp.c + comp.t.reduce((sum, coeff, k) => sum + coeff * (trial[k] || 0), 0));
+    augEntered.forEach(row => {
+      let acc = -row[row.length - 1];
+      for (let j = 0; j < n; j++) acc += row[j] * x[j];
+      maxResidual = Math.max(maxResidual, Math.abs(acc));
+    });
+  });
+  lines.push('Check against the entered equations' + (free.length ? ' (parameters 0 and 1)' : '') + ': largest absolute residual = ' + fmt(maxResidual) + '.');
+  return lines.join('\n');
+}
+function renderAug() {
+  const view = document.getElementById('aug-view');
+  const legend = document.getElementById('alegend');
+  view.replaceChildren();
+  if (!augWork) return;
+  const pivots = echelonPivots(augWork) || [];
+  legend.textContent = pivots.length ? 'Mint marks a pivot position in the current echelon matrix.' : 'Mint will mark pivot positions after the working matrix is in echelon form.';
+  const n = augWork[0].length - 1;
+  const table = document.createElement('table');
+  table.className = 'aug-table';
+  const head = document.createElement('tr');
+  const corner = document.createElement('th');
+  head.appendChild(corner);
+  for (let j = 0; j < n; j++) {
+    const th = document.createElement('th');
+    th.textContent = varName(j);
+    head.appendChild(th);
+  }
+  const barHead = document.createElement('th');
+  barHead.textContent = '|';
+  head.appendChild(barHead);
+  const bHead = document.createElement('th');
+  bHead.textContent = 'b';
+  head.appendChild(bHead);
+  table.appendChild(head);
+  augWork.forEach((row, i) => {
+    const tr = document.createElement('tr');
+    const label = document.createElement('th');
+    label.textContent = rowLabel(i + 1);
+    tr.appendChild(label);
+    row.forEach((value, j) => {
+      if (j === n) {
+        const bar = document.createElement('td');
+        bar.className = 'bar';
+        bar.textContent = '|';
+        tr.appendChild(bar);
+      }
+      const td = document.createElement('td');
+      td.className = 'cell';
+      if (pivots.some(p => p.row === i && p.col === j)) td.classList.add('pivot');
+      td.textContent = fmt(value);
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+  view.appendChild(table);
+  document.getElementById('asteps').textContent = augLog.join('\n');
+  document.getElementById('asum').textContent = describeSolution(augWork);
+}
+function fillRowSelects() {
+  if (!augWork) return;
+  ['sw1', 'sw2', 'sc1', 'rp1', 'rp2'].forEach(id => {
+    const select = document.getElementById(id);
+    const previous = select.value;
+    select.replaceChildren();
+    augWork.forEach((_, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = rowLabel(i + 1);
+      select.appendChild(option);
+    });
+    if (previous !== '' && Number(previous) < augWork.length) select.value = previous;
+  });
+  if (augWork.length > 1) {
+    document.getElementById('sw2').value = '1';
+    document.getElementById('rp2').value = '1';
+  }
+}
+function readEntryStrings() {
+  return [...document.querySelectorAll('#aug-entry tbody tr')].map(tr => [...tr.querySelectorAll('input')].map(input => input.value));
+}
+function buildEntryGrid(rows, cols, previous) {
+  const wrap = document.getElementById('aug-entry-scroll');
+  const table = document.createElement('table');
+  table.className = 'aug-table';
+  table.id = 'aug-entry';
+  const head = document.createElement('tr');
+  head.appendChild(document.createElement('th'));
+  for (let j = 0; j < cols; j++) {
+    const th = document.createElement('th');
+    th.textContent = varName(j);
+    head.appendChild(th);
+  }
+  const bar = document.createElement('th');
+  bar.textContent = '|';
+  head.appendChild(bar);
+  const bHead = document.createElement('th');
+  bHead.textContent = 'b';
+  head.appendChild(bHead);
+  table.appendChild(head);
+  const body = document.createElement('tbody');
+  const starter = [[2, 1, 5], [1, -1, 1]];
+  for (let i = 0; i < rows; i++) {
+    const tr = document.createElement('tr');
+    const label = document.createElement('th');
+    label.textContent = rowLabel(i + 1);
+    tr.appendChild(label);
+    for (let j = 0; j < cols + 1; j++) {
+      if (j === cols) {
+        const barCell = document.createElement('td');
+        barCell.className = 'bar';
+        barCell.textContent = '|';
+        tr.appendChild(barCell);
+      }
+      const td = document.createElement('td');
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = 'any';
+      input.setAttribute('aria-label', (j === cols ? 'right-hand side' : varName(j)) + ' of ' + rowLabel(i + 1));
+      let value = '0';
+      if (previous && previous[i] && previous[i].length) {
+        const oldCoeffs = previous[i].slice(0, -1);
+        const oldRhs = previous[i][previous[i].length - 1];
+        if (j < cols && oldCoeffs[j] !== undefined && oldCoeffs[j] !== '') value = oldCoeffs[j];
+        if (j === cols && oldRhs !== undefined && oldRhs !== '') value = oldRhs;
+      } else if (!previous && rows === 2 && cols === 2) value = String(starter[i][j]);
+      input.value = value;
+      td.appendChild(input);
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  table.appendChild(body);
+  wrap.replaceChildren(table);
+}
+function augResize() {
+  const previous = readEntryStrings();
+  let rows = Math.round(val('aug-rows'));
+  let cols = Math.round(val('aug-cols'));
+  if (!Number.isFinite(rows)) rows = 2;
+  if (!Number.isFinite(cols)) cols = 2;
+  rows = Math.min(6, Math.max(1, rows));
+  cols = Math.min(6, Math.max(1, cols));
+  document.getElementById('aug-rows').value = String(rows);
+  document.getElementById('aug-cols').value = String(cols);
+  buildEntryGrid(rows, cols, previous.length ? previous : null);
+  augLoad(true);
+}
+function augLoad(fromResize) {
+  const raw = readEntryStrings();
+  if (!raw.length) return;
+  const M = [];
+  for (let i = 0; i < raw.length; i++) {
+    const row = [];
+    for (let j = 0; j < raw[i].length; j++) {
+      const number = Number(raw[i][j]);
+      if (!Number.isFinite(number)) {
+        augLog.push('Row ' + (i + 1) + ' has a non-numeric entry. The working matrix was left unchanged.');
+        renderAug();
+        return;
+      }
+      row.push(number);
+    }
+    M.push(row);
+  }
+  augEntered = cloneM(M);
+  augWork = cloneM(M);
+  augLog.length = 0;
+  augLog.push(fromResize ? 'Size applied. Entered system:' : 'Entered system:', fmtAug(augWork));
+  fillRowSelects();
+  renderAug();
+}
+function augRestore() {
+  if (!augEntered) return;
+  augWork = cloneM(augEntered);
+  augLog.push('Restored the entered system.', fmtAug(augWork));
+  renderAug();
+}
+function augSwap() {
+  const i = Number(document.getElementById('sw1').value);
+  const j = Number(document.getElementById('sw2').value);
+  if (i === j) { augLog.push('Those are the same row, so the interchange leaves the matrix unchanged.'); renderAug(); return; }
+  swapRows(augWork, i, j);
+  augLog.push(rowLabel(i + 1) + ' ↔ ' + rowLabel(j + 1), fmtAug(augWork));
+  renderAug();
+}
+function augScale() {
+  const i = Number(document.getElementById('sc1').value);
+  const k = Number(document.getElementById('sck').value);
+  if (!Number.isFinite(k)) { augLog.push('Enter a finite scale factor k.'); renderAug(); return; }
+  if (isZero(k)) { augLog.push('Scaling a row by zero is not an elementary row operation. The matrix was not changed.'); renderAug(); return; }
+  scaleRow(augWork, i, k);
+  augLog.push(rowLabel(i + 1) + ' ← (' + fmt(k) + ') ' + rowLabel(i + 1), fmtAug(augWork));
+  renderAug();
+}
+function augReplace() {
+  const i = Number(document.getElementById('rp1').value);
+  const j = Number(document.getElementById('rp2').value);
+  const k = Number(document.getElementById('rpk').value);
+  if (!Number.isFinite(k)) { augLog.push('Enter a finite multiplier k.'); renderAug(); return; }
+  if (i === j) { augLog.push('Row replacement needs two different rows. Multiplying a row is the scale operation.'); renderAug(); return; }
+  if (isZero(k)) { augLog.push('k = 0, so this replacement leaves the matrix unchanged.'); renderAug(); return; }
+  addRow(augWork, i, j, k);
+  augLog.push(rowLabel(i + 1) + ' ← ' + rowLabel(i + 1) + ' + (' + fmt(k) + ') ' + rowLabel(j + 1), fmtAug(augWork));
+  renderAug();
+}
+function augEliminate(mode) {
+  const steps = reduceMatrix(augWork, mode);
+  if (!steps.length) augLog.push(mode === 'rref' ? 'The working matrix is already in reduced row echelon form.' : 'The working matrix is already in row echelon form.');
+  else augLog.push(mode === 'rref' ? 'Reduced row echelon form, one operation at a time:' : 'Gaussian elimination toward row echelon form:', ...steps);
+  renderAug();
+}
+
+transform();
+eigen();
+independence();
+gauss();
+augResize();
 </script>
 </body></html>
