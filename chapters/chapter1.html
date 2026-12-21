@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systems of Linear Equations | LINEAR/LAB</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1b2742;--line:#2c3854;--text:#eef3ff;--muted:#aab6ce;--teal:#83e6cc;--blue:#7898ff;--gold:#e8c77c;--red:#ff9b9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 78% 8%,#202c4d 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.75 Inter,Segoe UI,Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{color:white}.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:#101629;border-right:1px solid var(--line);padding:27px 20px;overflow:auto;z-index:5}.brand{font-size:21px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--teal)}.tagline{font-size:11px;color:var(--muted);margin:0 0 30px}.navlabel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7f8da9;font-weight:800;margin:24px 5px 10px}.sidebar a{display:block;padding:8px 9px;border-radius:8px;color:#bdc8dc;font-size:13px}.sidebar a:hover{background:#202b46;color:white}.progressbox{border:1px solid var(--line);background:#171f34;border-radius:13px;padding:13px;margin-top:10px;font-size:12px;color:var(--muted)}.bar{height:6px;background:#303b55;border-radius:9px;margin:9px 0}.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:9px}
+main{margin-left:255px;max-width:1200px;padding:42px 6vw 90px}.eyebrow{color:var(--teal);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero{padding:25px 0 35px;border-bottom:1px solid var(--line)}h1{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 15px}.lead{font-size:17px;color:#c3cee2;max-width:850px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{background:#263451;color:#cbd7ed;border:1px solid #354665;padding:4px 10px;border-radius:7px;font-size:11px}.callout{background:linear-gradient(110deg,#172d3b,#1b2946);border:1px solid #36516a;border-left:3px solid var(--teal);border-radius:12px;padding:17px 20px;margin:22px 0;color:#d8e5f2}.callout strong{color:var(--teal)}section{padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.sectionhead{display:flex;align-items:center;gap:13px;margin-bottom:15px}.num{background:#293958;color:var(--teal);font-weight:900;border-radius:10px;padding:5px 10px}.sectionhead h2{font-size:25px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);margin-top:-5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px;margin:17px 0}.card{background:linear-gradient(145deg,#17213a,#131b30);border:1px solid var(--line);border-radius:13px;padding:17px}.card h3{margin:0 0 7px;font-size:16px;color:#f2f5ff}.card p:last-child{margin-bottom:0}.math{background:#0c1428;border:1px solid #2a3b5e;border-radius:10px;padding:15px 18px;margin:13px 0;font:16px/1.9 Cambria,Georgia,serif;color:#f3f5ff;overflow-x:auto}.math.center{text-align:center}.small{font-size:13px;color:var(--muted)}.badge{font-size:10px;color:var(--teal);letter-spacing:1px;text-transform:uppercase;font-weight:800}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:10px 12px 10px 48px;margin:8px 0;background:#151f36;border:1px solid var(--line);border-radius:9px}.steps li:before{content:counter(step);position:absolute;left:13px;top:10px;background:#2a3b5d;color:var(--teal);width:23px;height:23px;text-align:center;border-radius:7px;font-weight:800}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:15px 0}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#1c2944;color:var(--teal);font-size:12px}td{color:#d4ddef}tr:last-child td{border:0}.example{border:1px solid #3b4d70;border-radius:12px;overflow:hidden;margin:18px 0}.exampletop{background:#202d4a;padding:9px 15px;color:var(--teal);font-weight:800;font-size:12px;letter-spacing:1px}.examplebody{padding:15px 18px;background:#141d33}.examplebody p:first-child{margin-top:0}.answer{color:var(--teal);font-weight:700}.warning{color:#ffd58b}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}button{background:#304366;color:white;border:1px solid #4a6089;padding:9px 13px;border-radius:8px;cursor:pointer;font-weight:700}button:hover{background:#405982}input{background:#0b1428;color:white;border:1px solid #405273;border-radius:6px;padding:8px;width:65px}select{background:#0b1428;color:white;border:1px solid #405273;border-radius:6px;padding:8px}.matrixgrid{display:grid;gap:6px;margin:12px 0}.matrixgrid input{width:100%;min-width:0;text-align:center}.matrixrow{display:grid;gap:6px}.result{background:#0b1428;border:1px solid #344768;border-radius:10px;padding:14px;white-space:pre-wrap;overflow:auto;color:#dce8ff;min-height:55px}.quizq{padding:15px;background:#151f36;border:1px solid var(--line);border-radius:10px;margin:12px 0}.quizq label{display:block;color:#d6dfef;margin:5px 0;cursor:pointer}.footer{color:#7f8da9;font-size:12px;padding-top:25px}.mobiletop{display:none}
+@media(max-width:850px){.sidebar{width:210px}.sidebar a{font-size:12px}main{margin-left:210px;padding:30px 25px}}
+@media(max-width:650px){.sidebar{position:relative;width:auto;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:15px}.sidebar nav,.sidebar .progressbox,.navlabel{display:none}.tagline{margin-bottom:0}.mobiletop{display:block;color:var(--muted);font-size:12px;margin-top:8px}main{margin:0;padding:25px 18px 60px}.sectionhead h2{font-size:21px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">LINEAR<span>/</span>LAB</div><p class="tagline">Interactive course studio</p>
+  <div class="navlabel">Chapter 01 · Navigate</div>
+  <nav>
+    <a href="#overview">Overview</a><a href="#equations">Equations & unknowns</a><a href="#augmented">Augmented matrices</a><a href="#operations">Elementary row operations</a><a href="#echelon">REF & RREF</a><a href="#pivots">Pivots & free variables</a><a href="#consistency">Consistency & solution sets</a><a href="#worked">Worked examples</a><a href="#lab">Interactive laboratory</a><a href="#practice">Practice & solutions</a>
+  </nav>
+  <div class="navlabel">Your progress</div><div class="progressbox"><div style="display:flex;justify-content:space-between"><span>Sections completed</span><b id="count">0 / 9</b></div><div class="bar"><i id="progress"></i></div><span>Check a section when you have studied it.</span></div>
+  <div class="navlabel">Course navigation</div><nav><a href="../index.html">← Back to course outline</a></nav>
+  <div class="mobiletop">Scroll to explore the chapter sections ↓</div>
+</aside>
+<main>
+<header class="hero" id="overview">
+ <div class="eyebrow">Chapter 01 · Foundations</div>
+ <h1>Systems of Linear Equations</h1>
+ <p class="lead">A systematic study of linear equations, their matrix representation, legal row transformations, echelon forms, pivot structure and the geometry of solution sets.</p>
+ <div class="chips"><span class="chip">Equations & unknowns</span><span class="chip">Augmented matrices</span><span class="chip">Gaussian elimination</span><span class="chip">REF / RREF</span><span class="chip">Rank & consistency</span></div>
+ <div class="callout"><strong>Central question.</strong> Given several linear constraints on the same unknowns, do they admit a common solution? If they do, is that solution unique or are there infinitely many? Row reduction turns these questions into a precise, computable procedure.</div>
+</header>
+
+<section id="equations"><div class="sectionhead"><span class="num">01</span><h2>Equations and unknowns</h2></div>
+<p>A <b>linear equation</b> in the unknowns x₁, x₂, …, xₙ has the form</p>
+<div class="math center">a₁x₁ + a₂x₂ + ··· + aₙxₙ = b,</div>
+<p>where a₁,…,aₙ and b are fixed scalars from a field (usually ℝ), and the xᵢ are the unknowns. “Linear” means each unknown appears only to the first power, is not multiplied by another unknown, and is not inside a nonlinear function.</p>
+<div class="grid">
+ <div class="card"><span class="badge">Linear</span><div class="math">2x − 3y + z = 7</div><p>Every variable has exponent one; coefficients are constants.</p></div>
+ <div class="card"><span class="badge">Not linear</span><div class="math">xy + 2z = 1</div><p>The product xy makes the equation nonlinear.</p></div>
+ <div class="card"><span class="badge">Not linear</span><div class="math">x² + y = 4</div><p>The square x² violates linearity.</p></div>
+</div>
+<p>A <b>system</b> is a collection of equations required to hold simultaneously. A solution is an ordered n-tuple (s₁,…,sₙ) that satisfies every equation, not merely one of them.</p>
+<div class="example"><div class="exampletop">ILLUSTRATIVE EXAMPLE 1 · COMMON SOLUTION</div><div class="examplebody">
+<p>Consider  x + y = 5  and  x − y = 1. Adding the equations gives 2x = 6, hence x = 3. Substitution gives y = 2.</p><p class="answer">The solution is (x,y) = (3,2). It satisfies both equations.</p></div></div>
+<p>For two unknowns, each non-degenerate linear equation represents a line in the plane. A solution of the system is an intersection point common to all the lines. In three unknowns, each equation generally represents a plane in three-dimensional space.</p>
+</section>
+
+<section id="augmented"><div class="sectionhead"><span class="num">02</span><h2>Augmented matrices</h2></div>
+<p>Writing every equation repeatedly is cumbersome. A matrix stores only the coefficients and right-hand sides. For example, the system</p>
+<div class="math">x + 2y − z = 3<br>2x + 5y + z = 8<br>−x + y + 2z = 1</div>
+<p>has coefficient matrix A and right-hand-side vector b:</p>
+<div class="math center">A = [1  2  −1; 2  5  1; −1  1  2], &nbsp; b = [3; 8; 1].</div>
+<p>Its <b>augmented matrix</b> is [A | b]:</p>
+<div class="math center">[ 1&nbsp; 2&nbsp; −1 │ 3 ]<br>[ 2&nbsp; 5&nbsp; 1 &nbsp;│ 8 ]<br>[−1&nbsp; 1&nbsp; 2 &nbsp;│ 1 ]</div>
+<div class="grid">
+ <div class="card"><h3>Coefficient matrix A</h3><p>Contains the coefficients of the unknowns. Its dimensions are m × n for m equations and n unknowns.</p></div>
+ <div class="card"><h3>Right-hand side b</h3><p>Contains the constants on the right of the equations. It is an m × 1 column vector.</p></div>
+ <div class="card"><h3>Augmented matrix [A | b]</h3><p>Appends b as an extra column. Its dimensions are m × (n+1).</p></div>
+</div>
+<p>The vertical bar is a visual separator, not a matrix operation. The order of columns matters because each coefficient column corresponds to a particular variable.</p>
+<div class="callout"><strong>Important distinction:</strong> The coefficient matrix alone does not record the constants. Consistency is determined by comparing the rank of A with the rank of the augmented matrix [A | b].</div>
+</section>
+
+<section id="operations"><div class="sectionhead"><span class="num">03</span><h2>Elementary row operations</h2></div>
+<p>We transform an augmented matrix without changing the solution set of its system. The permitted operations are called <b>elementary row operations</b>.</p>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Notation</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Row interchange</td><td>Rᵢ ↔ Rⱼ</td><td>Swap two equations.</td></tr><tr><td>Row scaling</td><td>Rᵢ → cRᵢ, c ≠ 0</td><td>Multiply an equation by a nonzero scalar.</td></tr><tr><td>Row replacement</td><td>Rᵢ → Rᵢ + cRⱼ</td><td>Add a multiple of one equation to another.</td></tr>
+</tbody></table></div>
+<p>Each operation is reversible: a swap reverses itself, scaling by c is reversed by scaling by 1/c, and adding cRⱼ is reversed by adding −cRⱼ. Therefore these operations preserve exactly the same solution set.</p>
+<div class="example"><div class="exampletop">ILLUSTRATIVE EXAMPLE 2 · ELIMINATION</div><div class="examplebody">
+<p>Start with the augmented matrix for x + y = 4 and 2x + 3y = 9:</p>
+<div class="math">[1&nbsp; 1 │ 4]<br>[2&nbsp; 3 │ 9]</div>
+<p>Apply R₂ → R₂ − 2R₁:</p><div class="math">[1&nbsp; 1 │ 4]<br>[0&nbsp; 1 │ 1]</div>
+<p>Then R₁ → R₁ − R₂:</p><div class="math">[1&nbsp; 0 │ 3]<br>[0&nbsp; 1 │ 1]</div>
+<p class="answer">Thus x = 3 and y = 1.</p></div></div>
+<p><b>Why pivoting?</b> If the entry chosen as a pivot is zero, interchange rows to bring a nonzero entry into that position when possible. In numerical computation, choosing a suitably large pivot can also reduce rounding error; this is called partial pivoting.</p>
+</section>
+
+<section id="echelon"><div class="sectionhead"><span class="num">04</span><h2>Echelon and reduced echelon forms</h2></div>
+<p>Row operations are often used to put a matrix into a simpler form. Two especially important forms are row echelon form (REF) and reduced row echelon form (RREF).</p>
+<div class="grid">
+<div class="card"><h3>Row echelon form (REF)</h3><ul><li>All zero rows, if any, are at the bottom.</li><li>The leading nonzero entry of each nonzero row (a leading entry) lies to the right of the leading entry in the row above.</li><li>All entries below each leading entry are zero.</li></ul></div>
+<div class="card"><h3>Reduced row echelon form (RREF)</h3><ul><li>The matrix is already in REF.</li><li>Every leading entry is 1.</li><li>Each leading 1 is the only nonzero entry in its column.</li></ul></div>
+</div>
+<div class="math center">REF: &nbsp; [1&nbsp; 2&nbsp; 0&nbsp; 4]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0&nbsp; 0&nbsp; 1&nbsp; 3]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0&nbsp; 0&nbsp; 0&nbsp; 0]<br><br>RREF: [1&nbsp; 0&nbsp; 0&nbsp; 2]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0&nbsp; 1&nbsp; 0&nbsp; 3]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0&nbsp; 0&nbsp; 1&nbsp; 4]</div>
+<p>REF is sufficient for back-substitution. RREF makes the pivot variables immediately readable. REF is not unique: different valid row-operation sequences can produce different echelon matrices. The RREF of a matrix, however, is unique.</p>
+<div class="callout"><strong>Terminology:</strong> Gaussian elimination usually reduces a matrix to REF and then uses back-substitution. Gauss–Jordan elimination continues until RREF is obtained.</div>
+</section>
+
+<section id="pivots"><div class="sectionhead"><span class="num">05</span><h2>Pivots and free variables</h2></div>
+<p>A <b>pivot position</b> is the location of a leading entry in an echelon form. A column containing a pivot is a pivot column. In a system, variables corresponding to pivot columns are called pivot variables; variables corresponding to non-pivot coefficient columns are free variables.</p>
+<div class="math">[1&nbsp; 0&nbsp; 2&nbsp; 0 │ 5]<br>[0&nbsp; 1&nbsp;−3&nbsp; 0 │ 2]<br>[0&nbsp; 0&nbsp; 0&nbsp; 1 │ 4]</div>
+<p>Here the pivot columns are 1, 2 and 4. If the variables are x₁,x₂,x₃,x₄, then x₁,x₂,x₄ are pivot variables and x₃ is free. Set x₃ = t, where t is any real number:</p>
+<div class="math">x₁ + 2x₃ = 5  ⇒  x₁ = 5 − 2t<br>x₂ − 3x₃ = 2  ⇒  x₂ = 2 + 3t<br>x₄ = 4</div>
+<p>Thus the solution set is (x₁,x₂,x₃,x₄) = (5−2t, 2+3t, t, 4), t ∈ ℝ. One free variable produces a one-parameter family of solutions.</p>
+<div class="card"><h3>How many free variables?</h3><p>If there are n unknowns and r pivot columns in the coefficient part, then the number of free variables is n − r. The number r is the rank of the coefficient matrix.</p></div>
+<p>Free variables are not “missing” or “undetermined errors”. They are genuine degrees of freedom: the equations do not impose enough independent constraints to fix their values uniquely.</p>
+</section>
+
+<section id="consistency"><div class="sectionhead"><span class="num">06</span><h2>Consistency and solution sets</h2></div>
+<p>A system is <b>consistent</b> if it has at least one solution. It is <b>inconsistent</b> if it has no solution. Row reduction reveals inconsistency through a row of the form</p>
+<div class="math center">[0&nbsp; 0&nbsp; ···&nbsp; 0 │ c], &nbsp; c ≠ 0,</div>
+<p>which represents the impossible equation 0 = c.</p>
+<div class="tablewrap"><table><thead><tr><th>Reduced-system feature</th><th>Classification</th><th>Number of solutions</th></tr></thead><tbody>
+<tr><td>A row [0 … 0 | c], c ≠ 0</td><td>Inconsistent</td><td>None</td></tr>
+<tr><td>No contradictory row; pivot in every variable column</td><td>Consistent, unique</td><td>Exactly one</td></tr>
+<tr><td>No contradictory row; at least one free variable</td><td>Consistent, non-unique</td><td>Infinitely many (over ℝ)</td></tr>
+</tbody></table></div>
+<p>The rank criterion (Rouché–Capelli theorem) states that a system Ax = b is consistent exactly when</p>
+<div class="math center">rank(A) = rank([A | b]).</div>
+<p>If the common rank is r and there are n unknowns, then a consistent system has a unique solution when r = n, and infinitely many solutions when r &lt; n (over an infinite field such as ℝ).</p>
+<div class="grid">
+<div class="card"><h3>Geometric picture: unique</h3><p>Two non-parallel lines intersect at one point. In 3D, planes may meet at a single point.</p></div>
+<div class="card"><h3>Geometric picture: infinite</h3><p>Coincident lines, or planes sharing a line, have infinitely many common points.</p></div>
+<div class="card"><h3>Geometric picture: none</h3><p>Distinct parallel lines have no intersection. More generally, the constraints contradict one another.</p></div>
+</div>
+</section>
+
+<section id="worked"><div class="sectionhead"><span class="num">07</span><h2>Worked examples</h2></div>
+<div class="example"><div class="exampletop">EXAMPLE A · UNIQUE SOLUTION</div><div class="examplebody">
+<p>Solve x + y + z = 6, 2x + y + z = 8, x − y + z = 2.</p>
+<p>Subtract the first equation from the second to obtain x = 2. Subtract the third equation from the first to obtain 2y = 4, so y = 2. Substitution into the first gives z = 2.</p>
+<p class="answer">Unique solution: (x,y,z) = (2,2,2).</p>
+</div></div>
+<div class="example"><div class="exampletop">EXAMPLE B · INFINITELY MANY SOLUTIONS</div><div class="examplebody">
+<p>Solve x + 2y = 5 and 2x + 4y = 10.</p>
+<p>The second equation is twice the first, so it adds no new independent constraint. The RREF augmented matrix is [1 2 | 5; 0 0 | 0]. Let y = t. Then x = 5 − 2t.</p>
+<p class="answer">Infinitely many solutions: (x,y) = (5−2t,t), t ∈ ℝ.</p>
+</div></div>
+<div class="example"><div class="exampletop">EXAMPLE C · NO SOLUTION</div><div class="examplebody">
+<p>Solve x + 2y = 5 and 2x + 4y = 12.</p>
+<p>Subtract twice the first equation from the second. The result is 0 = 2, a contradiction. The augmented matrix reduces to [1 2 | 5; 0 0 | 2].</p>
+<p class="answer">The system is inconsistent; its solution set is empty.</p>
+</div></div>
+<div class="example"><div class="exampletop">A RELIABLE SOLVING CHECKLIST</div><div class="examplebody"><ol class="steps"><li>Write the augmented matrix carefully, preserving variable-column order.</li><li>Use only the three elementary row operations.</li><li>Reduce to REF (or RREF), recording each operation.</li><li>Check for a contradictory row before solving.</li><li>Identify pivot and free variables in the coefficient columns only.</li><li>Express the solution set using parameters for all free variables.</li><li>Substitute a proposed particular solution back into the original equations.</li></ol></div></div>
+</section>
+
+<section id="lab"><div class="sectionhead"><span class="num">08</span><h2>Interactive laboratory</h2></div>
+<p>Enter the coefficients and constants of a system of up to three equations in three unknowns. The calculator performs Gauss–Jordan elimination with partial pivot selection, displays the reduced augmented matrix, and classifies the solution set. Values are treated as exact to a small numerical tolerance, so avoid extremely ill-conditioned inputs.</p>
+<div class="card">
+ <div class="controls"><label>Equations <select id="m"><option>2</option><option selected>3</option><option>1</option></select></label><label>Unknowns <select id="n"><option>1</option><option>2</option><option selected>3</option></select></label><button onclick="buildGrid()">Resize matrix</button><button onclick="loadExample()">Load example</button></div>
+ <div id="matrix" class="matrixgrid"></div>
+ <div class="controls"><button onclick="solve()">Reduce & classify</button><button onclick="clearGrid()">Clear</button></div>
+ <div class="badge">Calculation output</div><div id="output" class="result" aria-live="polite">Enter a system, then choose “Reduce & classify”.</div>
+</div>
+<div class="small">Calculator note: row reduction uses floating-point arithmetic. Displayed zeros are rounded using a tolerance; this is a learning aid, not a substitute for exact symbolic work.</div>
+</section>
+
+<section id="practice"><div class="sectionhead"><span class="num">09</span><h2>Practice and solutions</h2></div>
+<p>Try each question before opening its solution. The questions test concepts as well as computation.</p>
+<div class="quizq"><b>1. What is the size of the augmented matrix for 4 equations in 3 unknowns?</b><details><summary>Reveal solution</summary><p>It has 4 rows and 4 columns: three coefficient columns and one right-hand-side column. Its size is 4 × 4.</p></details></div>
+<div class="quizq"><b>2. Which row operations preserve the solution set?</b><details><summary>Reveal solution</summary><p>Interchanging two rows; multiplying a row by a nonzero scalar; and replacing a row by itself plus a scalar multiple of another row.</p></details></div>
+<div class="quizq"><b>3. A reduced augmented matrix contains [0 0 0 | −7]. What follows?</b><details><summary>Reveal solution</summary><p>The row represents 0 = −7, which is impossible. The system is inconsistent and has no solution.</p></details></div>
+<div class="quizq"><b>4. A consistent system has 5 unknowns and rank 3. How many free variables does it have?</b><details><summary>Reveal solution</summary><p>There are n − r = 5 − 3 = 2 free variables. Since the system is consistent over ℝ, it has infinitely many solutions.</p></details></div>
+<div class="quizq"><b>5. Can a system have more equations than unknowns and still be consistent?</b><details><summary>Reveal solution</summary><p>Yes. Some equations may be redundant or dependent. The number of equations alone does not determine consistency; row reduction or the rank criterion does.</p></details></div>
+<div class="callout"><strong>Chapter takeaway.</strong> A linear system is encoded by an augmented matrix. Elementary row operations preserve its solutions. Echelon forms expose pivots, free variables and contradictions; these determine whether the solution set is empty, a single point, or an infinite family.</div>
+<div class="controls"><a href="#overview"><button>Back to top ↑</button></a><a href="../index.html"><button>← Course outline</button></a></div>
+</section>
+<footer class="footer">LINEAR/LAB · Chapter 01 · Systems of Linear Equations<br>Use the section checklist to track your progress. Verify mathematical work independently when using numerical tools.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function buildGrid(){let m=+$('m').value,n=+$('n').value,root=$('matrix');root.innerHTML='';root.style.gridTemplateColumns=`repeat(${n+1},minmax(48px,75px))`;for(let i=0;i<m;i++)for(let j=0;j<=n;j++){let inp=document.createElement('input');inp.type='number';inp.step='any';inp.id=`v${i}_${j}`;inp.value=(j===i?1:0);inp.setAttribute('aria-label',`row ${i+1}, ${j===n?'right hand side':'coefficient '+(j+1)}`);root.appendChild(inp)}}
+function clearGrid(){document.querySelectorAll('#matrix input').forEach(x=>x.value=0);$('output').textContent='Matrix cleared.'}
+function loadExample(){$('m').value=3;$('n').value=3;buildGrid();[[1,1,1,6],[2,1,1,8],[1,-1,1,2]].forEach((r,i)=>r.forEach((v,j)=>$(`v${i}_${j}`).value=v));$('output').textContent='Example loaded. Click Reduce & classify.'}
+function solve(){let m=+$('m').value,n=+$('n').value,A=[];for(let i=0;i<m;i++){A[i]=[];for(let j=0;j<=n;j++){let v=parseFloat($(`v${i}_${j}`).value);A[i][j]=Number.isFinite(v)?v:0}}
+let tol=1e-10,row=0,pivots=[];for(let col=0;col<n&&row<m;col++){let best=row;for(let i=row+1;i<m;i++)if(Math.abs(A[i][col])>Math.abs(A[best][col]))best=i;if(Math.abs(A[best][col])<tol)continue;[A[row],A[best]]=[A[best],A[row]];let p=A[row][col];for(let j=col;j<=n;j++)A[row][j]/=p;for(let i=0;i<m;i++)if(i!==row){let f=A[i][col];for(let j=col;j<=n;j++)A[i][j]-=f*A[row][j]}pivots.push(col);row++}
+A=A.map(r=>r.map(v=>Math.abs(v)<tol?0:v));let inconsistent=A.some(r=>r.slice(0,n).every(v=>Math.abs(v)<tol)&&Math.abs(r[n])>=tol);let mat=A.map(r=>'[ '+r.map(v=>Number(v.toFixed(6)).toString().padStart(9)).join('  ')+' ]').join('\n');let msg='Reduced augmented matrix (RREF, numerical):\n'+mat+'\n\n';if(inconsistent)msg+='Classification: INCONSISTENT — no solution.\nA row represents 0 = nonzero.';else if(pivots.length===n){msg+='Classification: UNIQUE SOLUTION.\n';let x=Array(n).fill(0);pivots.forEach((c,i)=>x[c]=A[i][n]);msg+='('+x.map(v=>Number(v.toFixed(8))).join(', ')+')'}else{let free=Array.from({length:n},(_,i)=>i).filter(c=>!pivots.includes(c));msg+='Classification: INFINITELY MANY SOLUTIONS.\nPivot columns: '+pivots.map(c=>c+1).join(', ')+'\nFree variables: '+free.map(c=>'x'+(c+1)).join(', ')+'\nAssign parameters to the free variables and read pivot variables from the RREF rows.'} $('output').textContent=msg}
+buildGrid();
+let checks=[...document.querySelectorAll('main section')];checks.forEach((s,i)=>{let b=document.createElement('button');b.textContent='Mark complete';b.style.float='right';b.style.fontSize='11px';b.onclick=()=>{b.textContent=b.dataset.done?'Mark complete':'✓ Completed';b.dataset.done=b.dataset.done?'':'1';let c=checks.filter(x=>x.querySelector('button[data-done="1"]')).length;$('count').textContent=c+' / '+checks.length;$('progress').style.width=(100*c/checks.length)+'%'};s.querySelector('.sectionhead').appendChild(b)});
+</script>
+</body></html>
